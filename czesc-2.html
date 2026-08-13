@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jak robimy nasze filmy — formaty, klipy i trening w domu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F2;--cream-2:#F5EDE3;--mauve:#9E7386;--mauve-dark:#7A5566;
+    --rose:#E4A9BA;--rose-soft:#F0D2DB;--rose-deep:#C97B95;--gold:#C9A96A;--gold-soft:#E4CE9E;
+    --ink:#3A2E33;--ink-soft:#6B5A61;--white:#FFFFFF;
+    --shadow:0 10px 40px rgba(122,85,102,0.10);--shadow-sm:0 4px 18px rgba(122,85,102,0.08);
+    --radius:22px;--radius-sm:14px;
+    --cam:#C97B95;--clip:#5B8C9E;--mix:#C9A96A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.25;font-weight:700;color:var(--ink)}
+  p{margin-bottom:1rem}
+  a{color:var(--mauve);font-weight:600}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+
+  .hero{position:relative;overflow:hidden;padding:92px 0 80px;text-align:center;border-bottom:1px solid rgba(158,115,134,0.12);
+    background:radial-gradient(1100px 520px at 78% -8%, rgba(228,169,186,0.55), transparent 60%),
+      radial-gradient(900px 480px at 10% 8%, rgba(201,169,106,0.28), transparent 55%),
+      linear-gradient(160deg,#fdf9f4 0%, #f3e6dd 100%);}
+  .moon{position:absolute;top:44px;right:12%;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle at 34% 32%, #fff 0%, var(--gold-soft) 45%, var(--gold) 100%);
+    box-shadow:0 0 60px rgba(201,169,106,0.55), inset -14px -12px 34px rgba(122,85,102,0.18);opacity:.92}
+  .moon::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:30px 18px 0 -6px rgba(255,255,255,0.30), 6px 40px 0 -10px rgba(255,255,255,0.22)}
+  .hero .kicker{display:inline-block;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--mauve-dark);
+    background:rgba(255,255,255,0.6);padding:8px 18px;border-radius:100px;margin-bottom:24px;border:1px solid rgba(158,115,134,0.18)}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--rose-deep)}
+  .hero .lead{max-width:640px;margin:0 auto;font-size:1.1rem;color:var(--ink-soft)}
+  .hero .signature{margin-top:24px;font-style:italic;color:var(--mauve-dark);font-family:'Playfair Display',serif}
+
+  .toc{background:var(--white);border:1px solid rgba(158,115,134,0.14);border-radius:var(--radius);box-shadow:var(--shadow);
+    margin:-48px auto 56px;max-width:900px;padding:24px 30px;position:relative;z-index:3}
+  .toc h2{font-size:1.1rem;margin-bottom:12px;color:var(--mauve-dark)}
+  .toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+  .toc li{counter-increment:toc}
+  .toc li a{display:flex;gap:12px;align-items:baseline;padding:7px 6px;border-radius:10px;color:var(--ink);text-decoration:none;transition:.18s;font-size:.95rem}
+  .toc li a:hover{background:var(--cream-2);color:var(--mauve-dark)}
+  .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Playfair Display',serif;color:var(--rose-deep);font-weight:700;font-size:.85rem;min-width:24px}
+  @media(max-width:680px){.toc ol{grid-template-columns:1fr}}
+
+  section.chapter{padding:34px 0 8px}
+  .chapter-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .chapter-num{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.45rem;color:#fff;background:linear-gradient(140deg,var(--rose-deep),var(--mauve));box-shadow:var(--shadow-sm)}
+  .chapter-head h2{font-size:clamp(1.4rem,3.3vw,2rem)}
+  .chapter-head .sub{color:var(--ink-soft);font-size:.95rem;margin-top:2px}
+
+  .card{background:var(--white);border:1px solid rgba(158,115,134,0.12);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px 28px;margin-bottom:20px}
+  .card h3{font-size:1.22rem;margin-bottom:10px}
+  .card h4{font-size:1.05rem;margin:16px 0 6px;font-family:'Inter',sans-serif;font-weight:700}
+  .lead-in{font-size:1.05rem;color:var(--ink-soft);margin-bottom:18px}
+
+  .callout{border-radius:var(--radius-sm);padding:18px 22px;margin:18px 0;border-left:5px solid var(--gold)}
+  .callout .tag{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .callout.tip{background:#f3f8f2;border-left-color:#7ba97e}.callout.tip .tag{color:#4f7a52}
+  .callout.warn{background:#fdf3ef;border-left-color:var(--rose-deep)}.callout.warn .tag{color:var(--rose-deep)}
+  .callout.key{background:#f6f1ea;border-left-color:var(--gold)}.callout.key .tag{color:#a3822f}
+  .callout.love{background:#fbf1f5;border-left-color:var(--mauve)}.callout.love .tag{color:var(--mauve-dark)}
+  .callout p:last-child{margin-bottom:0}
+
+  ul.clean{list-style:none;margin:10px 0}
+  ul.clean li{position:relative;padding-left:26px;margin-bottom:9px}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;
+    padding:12px 26px;border-radius:100px;transition:.2s;background:linear-gradient(135deg,var(--rose-deep),var(--mauve));color:#fff;box-shadow:0 6px 18px rgba(158,115,134,0.28)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(158,115,134,0.34)}
+  .btn.small{padding:9px 18px;font-size:.9rem}
+  .btn.ghost{background:none;color:var(--mauve-dark);border:1.5px solid var(--mauve);box-shadow:none}
+  .btn.ghost:hover{background:var(--mauve);color:#fff}
+
+  /* FORMAT CARDS */
+  .fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.fmt-grid{grid-template-columns:1fr}}
+  .fmt{border-radius:var(--radius);padding:24px;color:#fff;position:relative;overflow:hidden}
+  .fmt.voice{background:linear-gradient(150deg,#5B8C9E,#3f6b7a)}
+  .fmt.cam{background:linear-gradient(150deg,var(--rose-deep),var(--mauve-dark))}
+  .fmt .ico{font-size:2rem;margin-bottom:6px}
+  .fmt h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
+  .fmt .when{background:rgba(255,255,255,0.18);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.92rem}
+  .fmt ul{list-style:none;margin-top:12px}
+  .fmt ul li{padding:6px 0 6px 24px;position:relative;font-size:.95rem}
+  .fmt ul li::before{content:"\2192";position:absolute;left:0;opacity:.85}
+
+  /* SCRIPT BREAKDOWN */
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 18px}
+  .fbtn{cursor:pointer;border:1.5px solid rgba(158,115,134,0.3);background:#fff;padding:8px 18px;border-radius:100px;font-size:.9rem;font-weight:600;color:var(--ink-soft);transition:.18s}
+  .fbtn.active{color:#fff}
+  .fbtn.active[data-f="all"]{background:var(--mauve);border-color:var(--mauve)}
+  .fbtn.active[data-f="kamera"]{background:var(--cam);border-color:var(--cam)}
+  .fbtn.active[data-f="klip"]{background:var(--clip);border-color:var(--clip)}
+
+  .beat{border:1px solid rgba(158,115,134,0.16);border-radius:var(--radius-sm);margin-bottom:12px;overflow:hidden;background:#fff;transition:.25s}
+  .beat.hidden{display:none}
+  .beat-top{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;cursor:pointer}
+  .beat-top:hover{background:var(--cream-2)}
+  .badge{flex:0 0 auto;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:100px;margin-top:2px}
+  .badge.kamera{background:var(--cam)}
+  .badge.klip{background:var(--clip)}
+  .badge.mix{background:var(--mix)}
+  .beat-line{font-size:1.02rem;color:var(--ink)}
+  .beat-line .say{font-style:italic;color:var(--mauve-dark)}
+  .beat-plus{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);display:grid;place-items:center;font-size:1.2rem;font-weight:700;transition:.25s;align-self:center}
+  .beat.open .beat-plus{transform:rotate(45deg);background:var(--rose-deep);color:#fff}
+  .beat-body{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 18px}
+  .beat.open .beat-body{max-height:600px;padding-bottom:16px}
+  .beat-body h5{margin:8px 0 4px;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .beat-body p{font-size:.95rem;margin-bottom:8px}
+
+  /* CLIP BANK CHECKLIST */
+  .clip-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;transition:.18s;cursor:pointer;border:1px solid rgba(158,115,134,0.12);margin-bottom:8px;background:#fff}
+  .clip-item:hover{background:var(--cream-2)}
+  .clip-item.on{background:#f3f8f2;border-color:#bcd9bd}
+  .clip-item .cb{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--clip);display:grid;place-items:center;color:#fff;font-size:.95rem;transition:.15s;margin-top:1px}
+  .clip-item.on .cb{background:#7ba97e;border-color:#7ba97e}
+  .clip-item .ctxt strong{display:block;font-size:1rem}
+  .clip-item .ctxt span{color:var(--ink-soft);font-size:.9rem}
+  .clip-progress{background:var(--cream-2);border-radius:100px;height:14px;overflow:hidden;margin:6px 0}
+  .clip-bar{height:100%;width:0;background:linear-gradient(90deg,var(--clip),var(--rose-deep));transition:width .4s ease;border-radius:100px}
+  .clip-lbl{text-align:center;font-size:.9rem;color:var(--ink-soft);margin-bottom:12px}
+
+  /* STEP CARDS */
+  .step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid rgba(158,115,134,0.14);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:12px}
+  .step .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--rose-deep));color:#fff;display:grid;place-items:center;font-weight:700;font-family:'Playfair Display',serif}
+  .step .stxt strong{display:block;margin-bottom:2px}
+  .step .stxt span{color:var(--ink-soft);font-size:.94rem}
+
+  /* IDEA GENERATOR */
+  .idea-card{background:linear-gradient(140deg,var(--mauve),var(--mauve-dark));color:#fff;border-radius:var(--radius-sm);padding:26px;text-align:center;min-height:120px;display:grid;place-items:center;font-size:1.18rem;font-family:'Playfair Display',serif;margin:12px 0}
+
+  .save-hint{font-size:.82rem;color:var(--ink-soft);font-style:italic;margin-top:8px}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(158,115,134,0.25),transparent);margin:28px 0}
+  .emoji{font-style:normal}
+
+  .check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;transition:.18s;cursor:pointer}
+  .check-item:hover{background:var(--cream-2)}
+  .check-item .cb{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--rose);display:grid;place-items:center;color:#fff;font-size:.95rem;transition:.15s;margin-top:1px}
+  .check-item.on .cb{background:var(--rose-deep);border-color:var(--rose-deep)}
+  .check-item.on .lab{color:var(--ink-soft);text-decoration:line-through}
+  .lab{font-size:1rem}
+
+  .task-box{background:linear-gradient(140deg,var(--rose-deep),var(--mauve));color:#fff;border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow)}
+  .task-box .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;opacity:.85;font-weight:600}
+  .task-box h3{color:#fff;font-size:1.5rem;margin:6px 0 10px}
+  .task-box .steps{list-style:none;margin-top:12px}
+  .task-box .steps li{padding:8px 0 8px 34px;position:relative}
+  .task-box .steps li::before{content:"\2713";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.22);display:grid;place-items:center;font-size:.8rem}
+
+  footer{text-align:center;padding:50px 22px 60px;color:var(--ink-soft);font-size:.9rem}
+  footer .moon-mini{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 32%, #fff, var(--gold));margin:0 auto 14px;box-shadow:0 0 22px rgba(201,169,106,0.5)}
+</style>
+
+<style id="sm-nav-css">
+  .sm-topnav{position:sticky;top:0;z-index:50;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;
+    padding:10px 18px;background:rgba(251,247,242,0.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(158,115,134,0.16);font-family:'Inter',sans-serif;font-size:.9rem}
+  .sm-topnav a{color:#7A5566;font-weight:600;text-decoration:none;padding:6px 14px;border-radius:100px;transition:.18s}
+  .sm-topnav a:hover{background:#F5EDE3;color:#C97B95}
+  .sm-topnav a.home{background:linear-gradient(135deg,#C97B95,#9E7386);color:#fff}
+</style>
+</head>
+<body>
+<nav class="sm-topnav" aria-label="Nawigacja">
+  <a class="home" href="index.html">&#9790; Spis podr&#281;cznik&oacute;w</a>
+  <a href="czesc-1.html">Cz&#281;&#347;&#263; 1: m&oacute;wienie do kamery &rarr;</a>
+</nav>
+
+
+<header class="hero">
+  <div class="moon"></div>
+  <div class="wrap">
+    <span class="kicker">Podrecznik tworczyni &middot; czesc 2 &middot; Silkymoon</span>
+    <h1>Jak robimy <em>nasze filmy</em></h1>
+    <p class="lead">Koniec z recytowaniem z kartki. Teraz zrozumiesz nasze dwa formaty, dowiesz sie, po co nam tyle nagran, i nauczysz sie robic klipy &mdash; nawet jesli nigdy tego nie robilas.</p>
+    <p class="signature">Dla Ciebie, Wiktorio &mdash; bo w domu, sama, idzie Ci to najlepiej.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Spis tresci">
+    <h2>Co znajdziesz w srodku</h2>
+    <ol>
+      <li><a href="#r1">Koniec z recytowaniem &mdash; o co naprawde chodzi</a></li>
+      <li><a href="#r2">Nasze dwa formaty (voiceover vs kamera)</a></li>
+      <li><a href="#r3">Nasz scenariusz rozlozony na czesci</a></li>
+      <li><a href="#r4">Po co nam TYLE nagran (bank klipow)</a></li>
+      <li><a href="#r5">Czemu start jest podwojnie trudny</a></li>
+      <li><a href="#r6">Jak w ogole nagrac klip (od zera)</a></li>
+      <li><a href="#r7">Trening w domu &mdash; po Twojemu</a></li>
+    </ol>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="card" style="background:linear-gradient(140deg,#fff,#fbf1f5)">
+    <h3>Na start &mdash; jedna wazna zmiana</h3>
+    <p>Do tej pory nagrywalismy tak: byl gotowy tekst, a Ty go <strong>czytalas</strong> slowo w slowo. I to jest wlasnie to, od czego uciekamy. Nie chcemy, zeby brzmialo jak recytowanie wiersza w szkole. Chcemy, zeby brzmialo, jakbys opowiadala kolezance cos, co Cie napalilo.</p>
+    <p>Dlatego od teraz scenariusz to nie tekst do wykucia &mdash; to <strong>lista mysli</strong>, ktore masz przekazac po swojemu. A zeby to bylo mozliwe, musisz zrozumiec, jak te filmy sa w ogole zbudowane. O tym jest cala ta lekcja.</p>
+    <div class="callout love">
+      <span class="tag">Wiem, ze w domu idzie Ci lepiej</span>
+      <p>Mowilas, ze spokojnie mozesz nagrywac sama u siebie. To super wiadomosc &mdash; i wlasnie na tym zbudujemy Twoj trening (rozdzial 7). Bez presji, bez nikogo za plecami, w Twoim tempie. <span class="emoji">🤍</span></p>
+    </div>
+  </div>
+
+  <!-- R1 -->
+  <section class="chapter" id="r1">
+    <div class="chapter-head">
+      <div class="chapter-num">1</div>
+      <div><h2>Koniec z recytowaniem</h2><div class="sub">O co naprawde chodzi w naszych filmach</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">Nasz styl podpatrujemy od marki Kulan &mdash; robia to swietnie. Ich filmy nie sa &bdquo;reklama&rdquo;. To ktos, kto pokazuje Ci cos szczerze, jakby mowil do znajomej. I najwazniejsze: rzadko jest to jedno dlugie gadanie do kamery. To <strong>mix</strong>: kawalek Twojej twarzy, kawalek klipow, znowu twarz.</p>
+      <div class="callout key">
+        <span class="tag">Zapamietaj jedno zdanie</span>
+        <p>Film to nie &bdquo;nagram sie, jak mowie caly tekst&rdquo;. Film to <strong>glos, ktory leci przez caly czas</strong>, a na ekranie zmieniaja sie obrazki &mdash; raz Twoja twarz, raz klip produktu, raz cos innego. Twoja praca to dostarczyc i glos, i te obrazki.</p>
+      </div>
+      <div class="callout tip">
+        <span class="tag">Poprosze Kube, zeby pokazal Ci to na telefonie</span>
+        <p>Obejrzycie razem 2 przyklady: konto Kuby (<a href="https://www.tiktok.com/@to.nie.dripez">@to.nie.dripez</a>) i jeden film Kulan (<a href="https://www.tiktok.com/@kulanbeauty">@kulanbeauty</a>). Patrz tylko na jedno: <strong>glos leci rowno, a na ekranie caly czas cos sie dzieje</strong>. To jest cel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R2 -->
+  <section class="chapter" id="r2">
+    <div class="chapter-head">
+      <div class="chapter-num">2</div>
+      <div><h2>Nasze dwa formaty</h2><div class="sub">Voiceover z klipami vs kamera</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">Sa dwa sposoby, w jakie powstaje kazdy fragment filmu. Wieksze filmy laczymy z obu. Oto one:</p>
+      <div class="fmt-grid">
+        <div class="fmt voice">
+          <div class="ico">🎙️</div>
+          <h3>Format 1: Voiceover + klipy</h3>
+          <p>Nagrywasz sam <strong>glos</strong> (mowisz do mikrofonu / telefonu fajnym tempem), a na ekranie w tym czasie leca <strong>klipy</strong> &mdash; produkt, rece, opakowanie, cokolwiek pasuje do tego, co mowisz. Twojej twarzy tu nie widac.</p>
+          <div class="when"><strong>Kiedy:</strong> gdy cos tlumaczysz, wyliczasz, pokazujesz produkt &mdash; a Twoja twarz nie jest najwazniejsza.</div>
+          <ul>
+            <li>Latwiej, bo nie patrzysz w obiektyw</li>
+            <li>Mozesz nagrac glos 10 razy, az bedzie dobry</li>
+            <li>Ale: potrzebujesz klipow, zeby bylo co pokazac</li>
+          </ul>
+        </div>
+        <div class="fmt cam">
+          <div class="ico">🎬</div>
+          <h3>Format 2: Kamera (Twoja twarz)</h3>
+          <p>Nagrywasz <strong>siebie mowiaca do kamery</strong> albo robiaca cos na zywo (otwierasz paczke, odkladasz produkty, reagujesz). Widac Twoja twarz, emocje, rece.</p>
+          <div class="when"><strong>Kiedy:</strong> gdy liczy sie prawdziwa emocja, reakcja, &bdquo;na zywo&rdquo; &mdash; unboxing, zaskoczenie, pokaz na sobie.</div>
+          <ul>
+            <li>Buduje zaufanie &mdash; widac prawdziwego czlowieka</li>
+            <li>Pokazuje emocje, ktorych klip nie odda</li>
+            <li>Ale: trzeba oswoic kamere (o tym byl podrecznik cz.1)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout key">
+        <span class="tag">Zasada, ktora ulatwia decyzje</span>
+        <p>Pytaj: &bdquo;czy w tym momencie najwazniejsza jest moja <strong>twarz i emocja</strong>, czy raczej <strong>to, co pokazuje</strong>?&rdquo;. Emocja &rarr; kamera. Pokazywanie rzeczy &rarr; voiceover z klipem. Proste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R3 -->
+  <section class="chapter" id="r3">
+    <div class="chapter-head">
+      <div class="chapter-num">3</div>
+      <div><h2>Nasz scenariusz rozlozony na czesci</h2><div class="sub">Zobacz, co jest kamera, a co klipem</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">Wezmy nasz prawdziwy scenariusz o rzesach i rozlozmy go zdanie po zdaniu. Kliknij dowolny kawalek, zeby zobaczyc, <strong>co konkretnie nagrac</strong>. Mozesz tez odfiltrowac tylko to, co nagrywasz kamera, albo tylko klipy.</p>
+
+      <div class="filter-row">
+        <span class="fbtn active" data-f="all">Wszystko</span>
+        <span class="fbtn" data-f="kamera">Tylko kamera 🎬</span>
+        <span class="fbtn" data-f="klip">Tylko klipy 🎙️</span>
+      </div>
+
+      <div id="beats">
+        <div class="beat" data-type="kamera">
+          <div class="beat-top">
+            <span class="badge kamera">Kamera</span>
+            <span class="beat-line"><span class="say">&bdquo;Robie wlasna marke rzes &mdash; i wlasnie przyszla pierwsza paczka do testow. Otworzmy ja.&rdquo;</span></span>
+            <span class="beat-plus">+</span>
+          </div>
+          <div class="beat-body">
+            <h5>Dlaczego kamera</h5>
+            <p>To unboxing na zywo. Ludzie od razu widza, o co chodzi, i czuja prawdziwa ciekawosc. Twarz + rece otwierajace paczke = emocja, ktorej klip nie odda.</p>
+            <h5>Co nagrac</h5>
+            <p>Ty przy biurku, paczka w dloniach, otwierasz ja na zywo. Nagraj to kilka razy, spokojnie.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-type="klip">
+          <div class="beat-top">
+            <span class="badge klip">Klip / voiceover</span>
+            <span class="beat-line"><span class="say">&bdquo;Bo tak naprawde zadnej z nas nie brakuje kolejnych rzes. Brakuje sposobu, zeby wygodnie zalozyc je w domu &mdash; bez czterech osobnych produktow i bez wyrywania wlasnych rzes.&rdquo;</span></span>
+            <span class="beat-plus">+</span>
+          </div>
+          <div class="beat-body">
+            <h5>Dlaczego klip</h5>
+            <p>Tu tlumaczysz problem &mdash; Twoja twarz nie jest najwazniejsza. Glos leci, a na ekranie pokazujemy problem obrazkami.</p>
+            <h5>Co nagrac / pokazac</h5>
+            <p>Klip sterty roznych rzes i produktow (masa tego, co juz jest na rynku). Do fragmentu o wyrywaniu &mdash; klip pokazujacy ten bol. Najlepiej wlasne nagranie albo legalny materialy ze stocka; cudzych filmow z internetu uzywaj tylko, jesli masz do nich prawo.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-type="kamera">
+          <div class="beat-top">
+            <span class="badge kamera">Kamera</span>
+            <span class="beat-line"><span class="say">&bdquo;A teraz zobaczcie. Klej. (odkladasz) Do tego osobny sealant. (odkladasz obok) I JESZCZE osobny remover. (trzeci) Trzy produkty. Zeby zalozyc rzesy w domu.&rdquo;</span></span>
+            <span class="beat-plus">+</span>
+          </div>
+          <div class="beat-body">
+            <h5>Dlaczego kamera</h5>
+            <p>To pokaz na zywo z rytmem &mdash; odkladasz produkt po produkcie, jeden obok drugiego. Ten rytm rak buduje &bdquo;o rany, az tyle tego&rdquo;. Klip by to zabil.</p>
+            <h5>Co nagrac</h5>
+            <p>Twoje rece odkladajace trzy produkty pojedynczo, z krotka pauza. Mow to na spokojnie, z lekka przesada w tonie.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-type="mix">
+          <div class="beat-top">
+            <span class="badge mix">Kamera lub klip</span>
+            <span class="beat-line"><span class="say">&bdquo;I to wszystko po to, zeby na koniec i tak wyrwac sobie wlasne rzesy przy zdejmowaniu.&rdquo;</span></span>
+            <span class="beat-plus">+</span>
+          </div>
+          <div class="beat-body">
+            <h5>Dlaczego elastycznie</h5>
+            <p>To zdanie zadziala i na kamerze (Twoja mina bolu), i jako klip (pokazanie zdejmowania). Wybierz to, co masz pod reka.</p>
+            <h5>Co nagrac</h5>
+            <p>Albo Twoja reakcja na kamerze, albo klip zdejmowania rzes.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-type="kamera">
+          <div class="beat-top">
+            <span class="badge kamera">Kamera</span>
+            <span class="beat-line"><span class="say">&bdquo;No i sam klej &mdash; w wielu takich jest cyjanoakrylan, ten sam skladnik co w superglue.&rdquo;</span></span>
+            <span class="beat-plus">+</span>
+          </div>
+          <div class="beat-body">
+            <h5>Dlaczego kamera</h5>
+            <p>Pokazujesz klej w dloni. W montazu i tak wstawimy Twoje ujecie, ale &bdquo;na Tobie&rdquo; bedzie widac ten klej.</p>
+            <h5>Co nagrac</h5>
+            <p>Ty trzymasz klej, pokazujesz opakowanie.</p>
+            <p style="color:var(--rose-deep)"><strong>Uwaga:</strong> zanim to powiesz, sprawdz z Kuba sklad konkretnego produktu, ktory pokazujesz &mdash; mowimy fakty tylko wtedy, gdy sa pewne. To zasada z naszego playbooka.</p>
+          </div>
+        </div>
+
+        <div class="beat" data-type="kamera">
+          <div class="beat-top">
+            <span class="badge kamera">Kamera</span>
+            <span class="beat-line"><span class="say">&bdquo;A w tej samej paczce jest druga metoda. Zupelnie inna &mdash; bez tego calego balaganu. To na niej mi zalezy i zaraz ja przetestuje. Pokaze ja wam w nastepnym filmie.&rdquo;</span></span>
+            <span class="beat-plus">+</span>
+          </div>
+          <div class="beat-body">
+            <h5>Dlaczego kamera</h5>
+            <p>Najwazniejszy moment na emocje &mdash; tu pokazujesz prawdziwe podekscytowanie i budujesz ciekawosc (&bdquo;pokaze w nastepnym filmie&rdquo;). To musi byc Twoja twarz.</p>
+            <h5>Co nagrac</h5>
+            <p>Ty, szczerze zaciekawiona, z produktem w dloni. To ten kawalek, gdzie widz ma pomyslec: &bdquo;musze zobaczyc nastepny film&rdquo;.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout love">
+        <span class="tag">Widzisz teraz?</span>
+        <p>Ten jeden film to ~4 ujecia kamera + kilka klipow. Nie musisz tego zagrac w jednym podejsciu. Nagrywasz kawalki, a potem sie je sklada. To o wiele latwiejsze, niz &bdquo;jeden dlugi film bez bledu&rdquo;.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R4 -->
+  <section class="chapter" id="r4">
+    <div class="chapter-head">
+      <div class="chapter-num">4</div>
+      <div><h2>Po co nam TYLE nagran</h2><div class="sub">Budujemy bank klipow</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">Zauwaz: kazdy kawalek, gdzie nie ma Twojej twarzy, potrzebuje <strong>klipu</strong>, ktory go przykryje. Nie ma klipu &mdash; nie ma czym zapelnic ekranu. Dlatego teraz nagrywamy DUZO klipow &mdash; budujemy <strong>bank</strong>, z ktorego bedziemy czerpac przez kolejne miesiace.</p>
+
+      <div class="callout key">
+        <span class="tag">Najwazniejsze</span>
+        <p>Klip, ktory nagralas dzis (jak zakladasz rzesy) &mdash; jest <strong>idealny</strong>. I nie musi byc osobnym filmem! Wstawimy go np. w momencie, gdy powiesz &bdquo;zakladasz je super latwo, za pierwszym razem zrobilam to w pare sekund&rdquo;. Taki klip to zloto do banku.</p>
+      </div>
+
+      <h4>Twoj startowy bank klipow do nagrania w domu</h4>
+      <p>Odhaczaj, co masz juz nagrane. Kazdy klip nagraj dluzej niz potrzeba i z kilku katow &mdash; latwiej potem wybrac.</p>
+      <div class="clip-progress"><div class="clip-bar" id="clipBar"></div></div>
+      <div class="clip-lbl" id="clipLbl">0 z 8 klipow w banku</div>
+
+      <div id="clipBank">
+        <div class="clip-item" data-k="cl1"><div class="cb">✓</div><div class="ctxt"><strong>Zakladanie rzes na oku</strong><span>Z bliska, powoli, dobre swiatlo &mdash; ten juz prawie masz.</span></div></div>
+        <div class="clip-item" data-k="cl2"><div class="cb">✓</div><div class="ctxt"><strong>Sterta produktow / duzo rzes</strong><span>Pokazanie &bdquo;masy&rdquo; tego, co jest na rynku.</span></div></div>
+        <div class="clip-item" data-k="cl3"><div class="cb">✓</div><div class="ctxt"><strong>Odkladanie 3 produktow po kolei</strong><span>Klej, sealant, remover &mdash; jeden obok drugiego.</span></div></div>
+        <div class="clip-item" data-k="cl4"><div class="cb">✓</div><div class="ctxt"><strong>Opakowanie / paczka z bliska</strong><span>Detale, logo, jak wyglada, obracanie w dloni.</span></div></div>
+        <div class="clip-item" data-k="cl5"><div class="cb">✓</div><div class="ctxt"><strong>Efekt na oku (przed / po)</strong><span>Twoje oko bez i z rzesami.</span></div></div>
+        <div class="clip-item" data-k="cl6"><div class="cb">✓</div><div class="ctxt"><strong>Rece trzymajace produkt</strong><span>Rozne ujecia: z gory, pod katem, blisko.</span></div></div>
+        <div class="clip-item" data-k="cl7"><div class="cb">✓</div><div class="ctxt"><strong>Twoja reakcja / mina</strong><span>Zaskoczenie, radosc &mdash; do wstawki emocji.</span></div></div>
+        <div class="clip-item" data-k="cl8"><div class="cb">✓</div><div class="ctxt"><strong>Zdejmowanie rzes</strong><span>Delikatne, bez wyrywania &mdash; kontrast do &bdquo;starego&rdquo; sposobu.</span></div></div>
+      </div>
+      <p class="save-hint">Bank zapisuje sie na tym urzadzeniu.</p>
+    </div>
+  </section>
+
+  <!-- R5 -->
+  <section class="chapter" id="r5">
+    <div class="chapter-head">
+      <div class="chapter-num">5</div>
+      <div><h2>Czemu start jest podwojnie trudny</h2><div class="sub">I czemu potem jest z gorki</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">Uczciwie: poczatek jest ciezszy niz to, co bedzie pozniej. Z dwoch powodow naraz &mdash; i warto to wiedziec, zeby sie nie zniechecic.</p>
+      <ul class="clean">
+        <li><strong>Powod 1: uczysz sie mowic do kamery.</strong> To nowa umiejetnosc. Sama w sobie wymaga wprawy (o tym byl caly podrecznik cz.1).</li>
+        <li><strong>Powod 2: nie mamy jeszcze banku klipow.</strong> Skoro nie ma czym przykryc voiceoveru, na starcie musimy wiecej nagrywac <strong>kamera</strong> &mdash; czyli wiecej Twojej twarzy. A to wlasnie ta trudniejsza czesc.</li>
+      </ul>
+      <div class="callout key">
+        <span class="tag">Dobra wiadomosc</span>
+        <p>Im wiekszy bank klipow zbierzemy, tym <strong>mniej</strong> bedziesz musiala nagrywac kamera &mdash; bo coraz wiecej fragmentow przykryjemy klipami. Czyli kazdy klip, ktory teraz nagrasz, robi Ci przyszle filmy latwiejszymi. Najtrudniej jest TERAZ. Potem z gorki.</p>
+      </div>
+      <div class="callout love">
+        <span class="tag">Inaczej mowiac</span>
+        <p>Teraz inwestujesz. Nagrywasz duzo, bo budujesz zapas na przyszlosc. Za miesiac czesc filmu zrobisz z klipow, ktore juz masz &mdash; i wystarczy dograc glos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R6 -->
+  <section class="chapter" id="r6">
+    <div class="chapter-head">
+      <div class="chapter-num">6</div>
+      <div><h2>Jak w ogole nagrac klip</h2><div class="sub">Od zera, gdy nigdy tego nie robilas</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">&bdquo;Klip&rdquo; (albo b-roll) to po prostu <strong>krotkie nagranie jednej rzeczy</strong> &mdash; bez mowienia. Np. 8 sekund, jak Twoje rece obracaja opakowanie. Tyle. Nie musisz nic mowic, nie musisz byc na nim Ty w calosci. Oto jak to robic:</p>
+
+      <div class="step"><div class="n">1</div><div class="stxt"><strong>Ustaw telefon pionowo</strong><span>Zawsze pion (9:16), bo takie sa TikToki i Reels. Oprzyj telefon o cos albo uzyj statywu, zeby sie nie trzasl.</span></div></div>
+      <div class="step"><div class="n">2</div><div class="stxt"><strong>Swiatlo od okna na przedmiot</strong><span>Nagrywaj przodem do okna, nie tylem. Dzienne swiatlo robi najwiecej dobrego za darmo.</span></div></div>
+      <div class="step"><div class="n">3</div><div class="stxt"><strong>Przetrzyj obiektyw</strong><span>Najtanszy skok jakosci &mdash; telefon w kieszeni zawsze ma tlusty obiektyw. Przetrzyj sciereczka.</span></div></div>
+      <div class="step"><div class="n">4</div><div class="stxt"><strong>Nagraj JEDNA rzecz, dluzej niz trzeba</strong><span>Jeden klip = jedna czynnosc. Rece odkladajace klej. Obracanie paczki. Nagraj 10&ndash;15 sekund, choc uzyjemy 3 &mdash; latwiej potem wybrac.</span></div></div>
+      <div class="step"><div class="n">5</div><div class="stxt"><strong>Powtorz z innego kata</strong><span>To samo z gory, z boku, z bliska. Wiecej opcji = latwiejszy montaz.</span></div></div>
+      <div class="step"><div class="n">6</div><div class="stxt"><strong>Rusz sie powoli</strong><span>Rece i telefon prowadz wolno i plynnie. Szybkie ruchy sie rozmazuja.</span></div></div>
+
+      <div class="callout tip">
+        <span class="tag">Zasada, ktora wszystko upraszcza</span>
+        <p>Nie mysl &bdquo;musze nagrac caly film&rdquo;. Mysl: &bdquo;nagram <strong>jeden klip jednej rzeczy</strong>&rdquo;. Potem drugi. Potem trzeci. Z malych klockow sklada sie caly film &mdash; a kazdy klocek jest latwy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R7 -->
+  <section class="chapter" id="r7">
+    <div class="chapter-head">
+      <div class="chapter-num">7</div>
+      <div><h2>Trening w domu &mdash; po Twojemu</h2><div class="sub">Sama, bez presji, w swoim tempie</div></div>
+    </div>
+    <div class="card">
+      <p class="lead-in">Skoro w domu, sama, czujesz sie swobodnie &mdash; to jest Twoja supermoc. Zaden z tych treningow nie wymaga nikogo obok. Nagrywasz dla siebie, nikt tego nie oglada, nic nie publikujesz. To tylko cwiczenie.</p>
+
+      <h4>Trening 1: Dziennik mowiony (to jest zloto)</h4>
+      <p>Raz dziennie, sama, wlacz nagrywanie glosu w telefonie i <strong>opowiedz, co dzis robilas</strong> &mdash; ale ciekawie, fajnym tonem, jakbys opowiadala kolezance najlepsza plote. 30&ndash;60 sekund. To dokladnie trening Formatu 1 (voiceover): uczysz sie mowic plynnie i z tempem, bez patrzenia w obiektyw. Zero stresu, bo to tylko glos.</p>
+
+      <div class="callout tip">
+        <span class="tag">Nie wiesz, o czym mowic? Wylosuj temat</span>
+        <p>Kliknij, a dostaniesz temat na dzisiejszy dziennik mowiony.</p>
+      </div>
+      <div class="idea-card" id="ideaCard">Kliknij, by dostac temat</div>
+      <div style="text-align:center"><button class="btn" id="ideaBtn">Daj mi temat</button></div>
+
+      <div class="divider"></div>
+      <h4>Trening 2: Zbieraj klipy z zycia</h4>
+      <p>Przy codziennych czynnosciach &mdash; kawa, makijaz, rozpakowanie czegos &mdash; nagraj krotki klip (bez mowienia), cwiczac ustawienie z rozdzialu 6. Dwie korzysci naraz: cwiczysz robienie klipow <strong>i</strong> zbierasz materialy do banku. Mimochodem.</p>
+
+      <div class="divider"></div>
+      <h4>Trening 3: Oddech przed nagraniem</h4>
+      <p>Zanim cokolwiek nagrasz kamera, zrob to, co znasz z podrecznika cz.1: 3&times; podwojny wdech (dwa wdechy nosem + dlugi wydech ustami) albo 4 rundy spokojnego oddechu. 30 sekund, ktore uspokajaja cialo. Robisz to sama, wiec mozesz sie z tym nie spieszyc.</p>
+
+      <div class="callout love">
+        <span class="tag">Dla Ciebie wazne</span>
+        <p>Wiem, ze latwo sie zniecierpliwic, gdy cos nie wychodzi za pierwszym razem. Wiec umowmy sie na jedno: <strong>pierwsze podejscie zawsze jest do wyrzucenia</strong>. Zawsze. To nie blad &mdash; to rozgrzewka. Dopiero drugie albo trzecie sie liczy. Dzieki temu nie musisz byc idealna od razu &mdash; i to zdejmuje caly stres.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST + ZADANIE -->
+  <section class="chapter" id="koniec">
+    <div class="chapter-head">
+      <div class="chapter-num" style="background:linear-gradient(140deg,var(--gold),var(--rose-deep))">✓</div>
+      <div><h2>Twoja checklista</h2><div class="sub">Odhacz, co juz rozumiesz / masz zrobione</div></div>
+    </div>
+    <div class="card">
+      <div class="check-item" data-k="k1"><div class="cb">✓</div><div class="lab">Rozumiem roznice: voiceover z klipami vs kamera</div></div>
+      <div class="check-item" data-k="k2"><div class="cb">✓</div><div class="lab">Wiem, ze film to mix ujec, a nie jedno dlugie gadanie</div></div>
+      <div class="check-item" data-k="k3"><div class="cb">✓</div><div class="lab">Przeszlam nasz scenariusz i wiem, co jest kamera, a co klipem</div></div>
+      <div class="check-item" data-k="k4"><div class="cb">✓</div><div class="lab">Rozumiem, po co budujemy bank klipow</div></div>
+      <div class="check-item" data-k="k5"><div class="cb">✓</div><div class="lab">Nagralam pierwszy klip do banku w domu</div></div>
+      <div class="check-item" data-k="k6"><div class="cb">✓</div><div class="lab">Zrobilam dziennik mowiony (sam glos, fajnym tonem)</div></div>
+      <p class="save-hint">Zapisuje sie na tym urzadzeniu.</p>
+    </div>
+
+    <div class="task-box">
+      <span class="kicker">Zadanie na ten tydzien</span>
+      <h3>Nagraj w domu, sama: 3 klipy + 1 dziennik mowiony</h3>
+      <ul class="steps">
+        <li>Nagraj <strong>3 klipy</strong> z banku (rozdzial 4) &mdash; wg zasad z rozdzialu 6. Kazdy dluzej niz trzeba, z 2 katow.</li>
+        <li>Zrob <strong>1 dziennik mowiony</strong>: sam glos, opowiedz swoj dzien fajnym tonem, 30&ndash;60 s.</li>
+        <li>Pamietaj: <strong>pierwsze podejscie do wyrzucenia</strong>, dopiero drugie sie liczy.</li>
+        <li>Wyslij Kubie klipy &mdash; wrzuci je do naszego banku.</li>
+      </ul>
+      <p style="margin-top:14px">Tyle. Bez presji, bez publikowania. To Twoj pierwszy krok od &bdquo;recytowania&rdquo; do &bdquo;robienia filmow&rdquo;. <span class="emoji">🌙</span></p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="moon-mini"></div>
+  <p>Podrecznik tworczyni &middot; czesc 2 &middot; Silkymoon<br>Zrobiony dla Wiktorii. W domu, sama, po swojemu.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  /* SCRIPT FILTER + EXPAND */
+  var fbtns = document.querySelectorAll(".fbtn");
+  var beats = document.querySelectorAll("#beats .beat");
+  for(var f=0; f<fbtns.length; f++){
+    fbtns[f].addEventListener("click", function(){
+      for(var q=0; q<fbtns.length; q++){ fbtns[q].classList.remove("active"); }
+      this.classList.add("active");
+      var mode = this.getAttribute("data-f");
+      for(var b=0; b<beats.length; b++){
+        var t = beats[b].getAttribute("data-type");
+        var show = (mode === "all") || (t === mode) || (t === "mix");
+        if(show){ beats[b].classList.remove("hidden"); }
+        else { beats[b].classList.add("hidden"); }
+      }
+    });
+  }
+  for(var e=0; e<beats.length; e++){
+    beats[e].querySelector(".beat-top").addEventListener("click", function(){
+      this.parentNode.classList.toggle("open");
+    });
+  }
+
+  /* CLIP BANK CHECKLIST */
+  var CKEY = "sm2_clipbank_v1";
+  var clipItems = document.querySelectorAll("#clipBank .clip-item");
+  var clipBar = document.getElementById("clipBar");
+  var clipLbl = document.getElementById("clipLbl");
+  function clipState(){ var r=load(CKEY); if(!r){return {};} try{return JSON.parse(r);}catch(e){return {};} }
+  function renderClip(){
+    var st = clipState(); var done = 0;
+    for(var c=0;c<clipItems.length;c++){
+      var k = clipItems[c].getAttribute("data-k");
+      if(st[k]){ clipItems[c].classList.add("on"); done++; }
+      else { clipItems[c].classList.remove("on"); }
+    }
+    var pct = Math.round((done/clipItems.length)*100);
+    clipBar.style.width = pct + "%";
+    clipLbl.textContent = done + " z " + clipItems.length + " klipow w banku";
+  }
+  for(var ci=0; ci<clipItems.length; ci++){
+    clipItems[ci].addEventListener("click", function(){
+      var st = clipState(); var k = this.getAttribute("data-k");
+      st[k] = st[k] ? false : true;
+      store(CKEY, JSON.stringify(st)); renderClip();
+    });
+  }
+  renderClip();
+
+  /* IDEA GENERATOR */
+  var ideas = [
+    "Opowiedz, co dzis jadlas na sniadanie &mdash; ale tak, jakby to byl najlepszy posilek zycia.",
+    "Opisz swoja poranna rutyne, krok po kroku, ciekawym tonem.",
+    "Opowiedz o najlepszej rzeczy, ktora spotkala Cie dzisiaj.",
+    "Zrecenzuj cos, co ostatnio kupilas &mdash; szczerze, jak kolezance.",
+    "Opowiedz, jak zakladasz makijaz, tak jakbys uczyla mlodsza siostre.",
+    "Opisz swoj ulubiony kosmetyk i dlaczego go kochasz.",
+    "Opowiedz historie z tego tygodnia, ktora Cie rozsmieszyla.",
+    "Wytlumacz, czemu warto sprobowac rzes pre-glued &mdash; wlasnymi slowami.",
+    "Opowiedz o czyms, co Cie dzis zirytowalo &mdash; ale z humorem.",
+    "Opisz, jak wyglada Twoj idealny leniwy dzien."
+  ];
+  var ideaCard = document.getElementById("ideaCard");
+  document.getElementById("ideaBtn").addEventListener("click", function(){
+    ideaCard.textContent = ideas[Math.floor(Math.random()*ideas.length)];
+  });
+
+  /* FINAL CHECKLIST */
+  var FKEY = "sm2_check_v1";
+  var checkItems = document.querySelectorAll(".check-item");
+  function checkState(){ var r=load(FKEY); if(!r){return {};} try{return JSON.parse(r);}catch(e){return {};} }
+  function renderChecks(){
+    var st = checkState();
+    for(var c=0;c<checkItems.length;c++){
+      var k = checkItems[c].getAttribute("data-k");
+      if(st[k]){ checkItems[c].classList.add("on"); }
+      else { checkItems[c].classList.remove("on"); }
+    }
+  }
+  for(var x=0; x<checkItems.length; x++){
+    checkItems[x].addEventListener("click", function(){
+      var st = checkState(); var k = this.getAttribute("data-k");
+      st[k] = st[k] ? false : true;
+      store(FKEY, JSON.stringify(st)); renderChecks();
+    });
+  }
+  renderChecks();
+})();
+</script>
+</body>
+</html>

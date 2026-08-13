@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Podrecznik Tworczyni — jak mowic do kamery naturalnie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F2;
+    --cream-2:#F5EDE3;
+    --mauve:#9E7386;
+    --mauve-dark:#7A5566;
+    --rose:#E4A9BA;
+    --rose-soft:#F0D2DB;
+    --rose-deep:#C97B95;
+    --gold:#C9A96A;
+    --gold-soft:#E4CE9E;
+    --ink:#3A2E33;
+    --ink-soft:#6B5A61;
+    --white:#FFFFFF;
+    --shadow:0 10px 40px rgba(122,85,102,0.10);
+    --shadow-sm:0 4px 18px rgba(122,85,102,0.08);
+    --radius:22px;
+    --radius-sm:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.25;font-weight:700;color:var(--ink)}
+  p{margin-bottom:1rem}
+  a{color:var(--mauve);text-decoration:none}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(1100px 520px at 78% -8%, rgba(228,169,186,0.55), transparent 60%),
+      radial-gradient(900px 480px at 10% 8%, rgba(201,169,106,0.28), transparent 55%),
+      linear-gradient(160deg,#fdf9f4 0%, #f3e6dd 100%);
+    padding:96px 0 84px;
+    text-align:center;
+    border-bottom:1px solid rgba(158,115,134,0.12);
+  }
+  .moon{
+    position:absolute;top:44px;right:12%;
+    width:130px;height:130px;border-radius:50%;
+    background:radial-gradient(circle at 34% 32%, #fff 0%, var(--gold-soft) 45%, var(--gold) 100%);
+    box-shadow:0 0 60px rgba(201,169,106,0.55), inset -14px -12px 34px rgba(122,85,102,0.18);
+    opacity:.92;
+  }
+  .moon::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:34px 20px 0 -6px rgba(255,255,255,0.30), 8px 44px 0 -10px rgba(255,255,255,0.22);
+  }
+  .hero .kicker{
+    display:inline-block;letter-spacing:.28em;text-transform:uppercase;
+    font-size:.72rem;font-weight:600;color:var(--mauve-dark);
+    background:rgba(255,255,255,0.6);padding:8px 18px;border-radius:100px;margin-bottom:26px;
+    border:1px solid rgba(158,115,134,0.18);
+  }
+  .hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);margin-bottom:18px;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--rose-deep)}
+  .hero .lead{max-width:640px;margin:0 auto;font-size:1.12rem;color:var(--ink-soft)}
+  .hero .signature{margin-top:26px;font-style:italic;color:var(--mauve-dark);font-family:'Playfair Display',serif}
+
+  /* TOC */
+  .toc{
+    background:var(--white);border:1px solid rgba(158,115,134,0.14);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    margin:-52px auto 60px;max-width:900px;padding:26px 30px;position:relative;z-index:3;
+  }
+  .toc h2{font-size:1.15rem;margin-bottom:14px;color:var(--mauve-dark)}
+  .toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+  .toc li{counter-increment:toc;font-size:.96rem}
+  .toc li a{display:flex;gap:12px;align-items:baseline;padding:7px 6px;border-radius:10px;color:var(--ink);transition:.18s}
+  .toc li a:hover{background:var(--cream-2);color:var(--mauve-dark)}
+  .toc li a::before{content:counter(toc,decimal-leading-zero);font-family:'Playfair Display',serif;color:var(--rose-deep);font-weight:700;font-size:.85rem;min-width:26px}
+  @media(max-width:680px){.toc ol{grid-template-columns:1fr}}
+
+  /* SECTIONS */
+  section.chapter{padding:34px 0 8px}
+  .chapter-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .chapter-num{
+    flex:0 0 auto;width:60px;height:60px;border-radius:50%;
+    display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;color:var(--white);
+    background:linear-gradient(140deg,var(--rose-deep),var(--mauve));box-shadow:var(--shadow-sm);
+  }
+  .chapter-head h2{font-size:clamp(1.5rem,3.4vw,2.05rem)}
+  .chapter-head .sub{color:var(--ink-soft);font-size:.95rem;margin-top:2px}
+
+  .card{
+    background:var(--white);border:1px solid rgba(158,115,134,0.12);
+    border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px 28px;margin-bottom:20px;
+  }
+  .card h3{font-size:1.25rem;margin-bottom:10px}
+  .card h4{font-size:1.05rem;margin:16px 0 6px;font-family:'Inter',sans-serif;font-weight:700}
+
+  /* CALLOUTS */
+  .callout{border-radius:var(--radius-sm);padding:18px 22px 18px 22px;margin:18px 0;position:relative;border-left:5px solid var(--gold)}
+  .callout .tag{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .callout.tip{background:#f3f8f2;border-left-color:#7ba97e}
+  .callout.tip .tag{color:#4f7a52}
+  .callout.warn{background:#fdf3ef;border-left-color:var(--rose-deep)}
+  .callout.warn .tag{color:var(--rose-deep)}
+  .callout.key{background:#f6f1ea;border-left-color:var(--gold)}
+  .callout.key .tag{color:#a3822f}
+  .callout.love{background:#fbf1f5;border-left-color:var(--mauve)}
+  .callout.love .tag{color:var(--mauve-dark)}
+  .callout p:last-child{margin-bottom:0}
+
+  ul.clean{list-style:none;margin:10px 0}
+  ul.clean li{position:relative;padding-left:26px;margin-bottom:9px}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+
+  .lead-in{font-size:1.05rem;color:var(--ink-soft);margin-bottom:18px}
+
+  /* ACCORDION */
+  .acc{border:1px solid rgba(158,115,134,0.16);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:12px;background:var(--white)}
+  .acc-btn{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:16px 20px;font-family:'Inter',sans-serif;font-size:1.02rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .acc-btn:hover{background:var(--cream-2)}
+  .acc-btn .plus{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);display:grid;place-items:center;font-size:1.2rem;font-weight:700;transition:.25s}
+  .acc.open .plus{transform:rotate(45deg);background:var(--rose-deep);color:#fff}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 20px}
+  .acc.open .acc-body{max-height:1400px;padding-bottom:18px}
+  .acc-body p:first-child{margin-top:2px}
+
+  /* BREATH SIMULATOR */
+  .breath-box{text-align:center;padding:30px 20px}
+  .breath-circle{
+    width:180px;height:180px;border-radius:50%;margin:6px auto 18px;
+    display:grid;place-items:center;color:#fff;font-weight:600;font-size:1.05rem;
+    background:radial-gradient(circle at 35% 30%, var(--rose-soft), var(--rose-deep));
+    box-shadow:0 0 50px rgba(201,123,149,0.45);
+    transform:scale(0.72);transition:transform 4s ease-in-out;
+  }
+  .breath-circle.big{transform:scale(1.08)}
+  .breath-phase{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:4px;min-height:1.6em}
+  .breath-count{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;
+    padding:12px 26px;border-radius:100px;transition:.2s;
+    background:linear-gradient(135deg,var(--rose-deep),var(--mauve));color:#fff;
+    box-shadow:0 6px 18px rgba(158,115,134,0.28);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(158,115,134,0.34)}
+  .btn.ghost{background:none;color:var(--mauve-dark);border:1.5px solid var(--mauve);box-shadow:none}
+  .btn.ghost:hover{background:var(--mauve);color:#fff}
+  .btn.small{padding:9px 18px;font-size:.9rem}
+
+  /* TONGUE TWISTER */
+  .tt-display{background:var(--cream-2);border-radius:var(--radius-sm);padding:26px;text-align:center;font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--ink);min-height:110px;display:grid;place-items:center;margin:12px 0}
+  .level-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .pill{cursor:pointer;border:1.5px solid rgba(158,115,134,0.3);background:#fff;padding:7px 16px;border-radius:100px;font-size:.88rem;font-weight:600;color:var(--ink-soft);transition:.18s}
+  .pill.active{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+
+  /* LADDER */
+  .ladder{counter-reset:rung;margin-top:6px}
+  .rung{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid rgba(158,115,134,0.14);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:10px;transition:.2s}
+  .rung.done{background:#f3f8f2;border-color:#bcd9bd}
+  .rung .cbx{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:2px solid var(--rose);cursor:pointer;display:grid;place-items:center;font-size:1rem;color:#fff;transition:.18s;margin-top:2px}
+  .rung.done .cbx{background:#7ba97e;border-color:#7ba97e}
+  .rung .txt strong{display:block;font-size:1.02rem}
+  .rung .txt span{color:var(--ink-soft);font-size:.92rem}
+  .progress-wrap{background:var(--cream-2);border-radius:100px;height:14px;overflow:hidden;margin:14px 0 6px}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose-deep));transition:width .4s ease;border-radius:100px}
+  .progress-label{text-align:center;font-size:.9rem;color:var(--ink-soft);margin-bottom:8px}
+
+  /* ABT / INPUTS */
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px;color:var(--mauve-dark)}
+  .field textarea,.field input{
+    width:100%;border:1.5px solid rgba(158,115,134,0.25);border-radius:12px;padding:11px 14px;
+    font-family:'Inter',sans-serif;font-size:.98rem;color:var(--ink);background:#fff;resize:vertical;
+  }
+  .field textarea:focus,.field input:focus{outline:none;border-color:var(--rose-deep)}
+  .abt-out{background:linear-gradient(140deg,#fbf1f5,#f6f1ea);border-radius:var(--radius-sm);padding:20px 22px;margin-top:14px;font-size:1.05rem;line-height:1.8;display:none}
+  .abt-out.show{display:block}
+  .abt-out b{color:var(--rose-deep)}
+
+  /* SENSORY GENERATOR */
+  .sensory-card{background:linear-gradient(140deg,var(--mauve),var(--mauve-dark));color:#fff;border-radius:var(--radius-sm);padding:28px;text-align:center;min-height:120px;display:grid;place-items:center;font-size:1.2rem;font-family:'Playfair Display',serif;margin:12px 0}
+
+  /* JOURNAL / STREAK */
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row input{flex:1;min-width:180px}
+  .entries{list-style:none;margin-top:14px}
+  .entries li{background:var(--cream-2);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:.95rem;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .entries li .date{color:var(--mauve-dark);font-size:.8rem;font-weight:600;flex:0 0 auto}
+  .entries .del{cursor:pointer;color:var(--rose-deep);font-weight:700;background:none;border:none;font-size:1.1rem}
+  .streak-big{font-family:'Playfair Display',serif;font-size:3rem;color:var(--rose-deep);text-align:center;line-height:1}
+  .streak-lbl{text-align:center;color:var(--ink-soft);margin-bottom:14px}
+
+  /* PEOPLE CARDS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .mini{background:#fff;border:1px solid rgba(158,115,134,0.14);border-radius:var(--radius-sm);padding:18px 20px}
+  .mini h4{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+  .mini .who{font-size:.82rem;color:var(--rose-deep);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  .mini p{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+  .book{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed rgba(158,115,134,0.2)}
+  .book:last-child{border-bottom:none}
+  .book .spine{flex:0 0 auto;width:44px;height:60px;border-radius:5px;background:linear-gradient(160deg,var(--gold),var(--rose-deep));box-shadow:var(--shadow-sm)}
+  .book .bmeta h4{margin:0;font-size:1.02rem}
+  .book .bmeta .auth{font-size:.82rem;color:var(--mauve-dark);font-weight:600;margin-bottom:4px}
+  .book .bmeta p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+  /* CHECKLIST */
+  .check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;transition:.18s;cursor:pointer}
+  .check-item:hover{background:var(--cream-2)}
+  .check-item .cb{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--rose);display:grid;place-items:center;color:#fff;font-size:.95rem;transition:.15s;margin-top:1px}
+  .check-item.on .cb{background:var(--rose-deep);border-color:var(--rose-deep)}
+  .check-item.on .lab{color:var(--ink-soft);text-decoration:line-through}
+  .lab{font-size:1rem}
+
+  .task-box{background:linear-gradient(140deg,var(--rose-deep),var(--mauve));color:#fff;border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow)}
+  .task-box .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;opacity:.85;font-weight:600}
+  .task-box h3{color:#fff;font-size:1.5rem;margin:6px 0 10px}
+  .task-box p{opacity:.95}
+  .task-box .steps{list-style:none;margin-top:12px}
+  .task-box .steps li{padding:8px 0 8px 34px;position:relative}
+  .task-box .steps li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.22);display:grid;place-items:center;font-size:.8rem}
+
+  footer{text-align:center;padding:50px 22px 60px;color:var(--ink-soft);font-size:.9rem}
+  footer .moon-mini{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 32%, #fff, var(--gold));margin:0 auto 14px;box-shadow:0 0 22px rgba(201,169,106,0.5)}
+
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(158,115,134,0.25),transparent);margin:30px 0}
+  .save-hint{font-size:.82rem;color:var(--ink-soft);font-style:italic;margin-top:8px}
+  .emoji{font-style:normal}
+</style>
+
+<style id="sm-nav-css">
+  .sm-topnav{position:sticky;top:0;z-index:50;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;
+    padding:10px 18px;background:rgba(251,247,242,0.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(158,115,134,0.16);font-family:'Inter',sans-serif;font-size:.9rem}
+  .sm-topnav a{color:#7A5566;font-weight:600;text-decoration:none;padding:6px 14px;border-radius:100px;transition:.18s}
+  .sm-topnav a:hover{background:#F5EDE3;color:#C97B95}
+  .sm-topnav a.home{background:linear-gradient(135deg,#C97B95,#9E7386);color:#fff}
+</style>
+</head>
+<body>
+<nav class="sm-topnav" aria-label="Nawigacja">
+  <a class="home" href="index.html">&#9790; Spis podr&#281;cznik&oacute;w</a>
+  <a href="czesc-2.html">Cz&#281;&#347;&#263; 2: formaty i klipy &rarr;</a>
+</nav>
+
+
+<header class="hero">
+  <div class="moon"></div>
+  <div class="wrap">
+    <span class="kicker">Podrecznik tworczyni &middot; Silkymoon</span>
+    <h1>Jak mowic do kamery <em>naturalnie</em></h1>
+    <p class="lead">Wszystko, czego potrzebujesz, zeby przestac czytac z kartki, a zaczac po prostu opowiadac &mdash; spokojnie, po swojemu, bez spinki. Krok po kroku, w Twoim tempie.</p>
+    <p class="signature">Dla Ciebie, Wiktorio &mdash; zebys wiedziala, ze to sie da wytrenowac.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Spis tresci">
+    <h2>Co znajdziesz w srodku</h2>
+    <ol>
+      <li><a href="#r1">Dlaczego sie spinasz (i czemu to normalne)</a></li>
+      <li><a href="#r2">Zanim wlaczysz kamere &mdash; uspokoj cialo</a></li>
+      <li><a href="#r3">Rozgrzewka glosu i twarzy</a></li>
+      <li><a href="#r4">Jak mowic z emocja</a></li>
+      <li><a href="#r5">Gdy mowisz za szybko</a></li>
+      <li><a href="#r6">Oswajanie kamery krok po kroku</a></li>
+      <li><a href="#r7">Co mowic, gdy cos robisz</a></li>
+      <li><a href="#r8">Skad brac pomysly i historie</a></li>
+      <li><a href="#r9">Lustro i ogladanie siebie</a></li>
+      <li><a href="#r10">Nawyk: jak cwiczyc, gdy nie chce sie</a></li>
+      <li><a href="#r11">Kogo ogladac i czego sluchac</a></li>
+      <li><a href="#r12">Dokad to prowadzi</a></li>
+    </ol>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="card" style="background:linear-gradient(140deg,#fff,#fbf1f5)">
+    <h3>Zanim zaczniemy &mdash; dwie rzeczy</h3>
+    <p><strong>Pierwsza:</strong> to, ze pierwsze nagranie szlo opornie, ze bylo duzo powtorek i ze czulas sie sztywno &mdash; to nie znak, ze &bdquo;sie nie nadajesz&rdquo;. To znak, ze robilas cos nowego pierwszy raz. Kazdy, doslownie kazdy tworca, kiedys nagrywal 40 sekund przez 20 minut. To normalny pierwszy dzien, nie porazka.</p>
+    <p><strong>Druga:</strong> naturalnosc przed kamera to nie talent, z ktorym sie rodzisz. To umiejetnosc &mdash; taka jak jazda na rowerze czy makijaz. Na poczatku dziwna i niewygodna, potem coraz bardziej Twoja. Ten podrecznik to Twoja mapa. Nie musisz go robic naraz. Bierz po jednym rozdziale.</p>
+    <div class="callout love">
+      <span class="tag">Powiedzialas: &bdquo;ja nie wykazuje emocji gdy mowie&rdquo;</span>
+      <p>Zapamietaj to zdanie, bo wrocimy do niego w rozdziale 4 i pokaze Ci, dlaczego to nieprawda &mdash; a raczej: dlaczego to nie jest to, co myslisz. <span class="emoji">🤍</span></p>
+    </div>
+  </div>
+
+  <!-- R1 -->
+  <section class="chapter" id="r1">
+    <div class="chapter-head">
+      <div class="chapter-num">1</div>
+      <div><h2>Dlaczego sie spinasz</h2><div class="sub">I czemu to zupelnie normalne</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Kiedy patrzy na Ciebie obiektyw, Twoje cialo reaguje tak, jakby bylo w niebezpieczenstwie &mdash; mimo ze przeciez nic Ci nie grozi. To nie slabosc charakteru. To biologia.</p>
+
+      <h4>Co dokladnie sie dzieje</h4>
+      <ul class="clean">
+        <li><strong>Cialo wlacza tryb &bdquo;walcz albo uciekaj&rdquo;.</strong> Mozg wysyla adrenaline i kortyzol, serce przyspiesza, oddech robi sie plytki, miesnie sie napinaja. Dzieje sie to szybciej, niz zdazysz pomyslec &mdash; dlatego nie da sie tego &bdquo;przemyslec&rdquo;.</li>
+        <li><strong>Napiete miesnie = sztywna twarz i plaski glos.</strong> Ten kortyzol doslownie usztywnia szczeke (stad wymuszony usmiech) i barki (stad zamknieta postawa). Twoja &bdquo;drewnianosc&rdquo; to skutek chemii stresu, nie brak talentu.</li>
+        <li><strong>Kamera nic nie oddaje.</strong> W rozmowie z czlowiekiem widzisz, jak reaguje &mdash; usmiech, kiwniecie glowa. Obiektyw jest pusty. Twoj mozg nie wie, jak wypadasz, wiec zaklada najgorsze i podkreca stres.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="tag">Wazne</span>
+        <p>Lek przed kamera to najczestszy rodzaj tremy na swiecie &mdash; przezywaja go miliony ludzi, w tym mnostwo znanych tworcow. Nie jestes zepsuta ani &bdquo;nie do kamery&rdquo;. Jestes czlowiekiem z normalnie dzialajacym ukladem nerwowym.</p>
+      </div>
+
+      <h4>Pulapka, o ktorej warto wiedziec</h4>
+      <p>Za kazdym razem, gdy unikasz nagrywania, czujesz natychmiastowa ulge &mdash; i mozg zapamietuje: &bdquo;uciekłam, zadzialalo, kamera faktycznie jest grozna&rdquo;. Dlatego lekarstwem nie jest czekanie, az strach sam minie. Lekarstwem sa <strong>male, regularne podejscia</strong> &mdash; o tym cala reszta tego podrecznika.</p>
+    </div>
+  </section>
+
+  <!-- R2 -->
+  <section class="chapter" id="r2">
+    <div class="chapter-head">
+      <div class="chapter-num">2</div>
+      <div><h2>Zanim wlaczysz kamere</h2><div class="sub">2 minuty, ktore uspokoja cialo</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Skoro spiecie bierze sie z ciala, to cialo trzeba uspokoic &mdash; zanim zaczniesz mowic. Oddech to najszybszy pilot do ukladu nerwowego. Wyprobuj ten oddech pudelkowy teraz:</p>
+
+      <div class="breath-box">
+        <div class="breath-circle" id="breathCircle">oddychaj</div>
+        <div class="breath-phase" id="breathPhase">Gotowa?</div>
+        <div class="breath-count" id="breathCount">4 rundy wystarcza, zeby cialo zwolnilo</div>
+        <button class="btn" id="breathBtn">Zacznij oddychac</button>
+      </div>
+
+      <div class="callout tip">
+        <span class="tag">Najszybsza sztuczka: podwojny wdech</span>
+        <p>Gdy trzesiesz sie tuz przed &bdquo;nagraj&rdquo;: zrob <strong>dwa wdechy nosem pod rzad</strong> (drugi krotki, dopelniajacy), a potem <strong>jeden dlugi wydech ustami</strong>, jak westchniecie. Powtorz 3 razy. To najszybciej dzialajaca technika na nerwy &mdash; potwierdzona badaniem naukowym z Uniwersytetu Stanforda.</p>
+      </div>
+
+      <h4>Szybki reset w 20 sekund</h4>
+      <ul class="clean">
+        <li><strong>Rozluznij szczeke</strong> &mdash; rozsun lekko zeby, jezyk odklej od podniebienia.</li>
+        <li><strong>Zrzuc barki</strong> w dol i do tylu.</li>
+        <li><strong>Postaw obie stopy plasko</strong> na podlodze, poczuj podparcie.</li>
+        <li><strong>Cieply usmiech do obiektywu</strong> zanim ruszy nagranie &mdash; rozluznia twarz i sprawia, ze glos brzmi cieplej.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- R3 -->
+  <section class="chapter" id="r3">
+    <div class="chapter-head">
+      <div class="chapter-num">3</div>
+      <div><h2>Rozgrzewka glosu i twarzy</h2><div class="sub">3 minuty przed kazdym nagraniem</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Piosenkarze rozgrzewaja glos, sportowcy rozgrzewaja miesnie. Ty tez masz &bdquo;instrument&rdquo; &mdash; glos i twarz. Krotka rozgrzewka sprawia, ze slowa wychodza plynniej, a mimika ozywia.</p>
+
+      <h4>Miniplan rozgrzewki</h4>
+      <ul class="clean">
+        <li><strong>Oddech brzuchem</strong> &mdash; 4 spokojne wdechy.</li>
+        <li><strong>Mruczenie i &bdquo;brrr&rdquo; wargami</strong> &mdash; rozrusza usta i rezonans.</li>
+        <li><strong>Grymasy: lew i mysz</strong> &mdash; raz maksymalnie szeroka twarz jak ryczacy lew, raz malutka jak myszka. 5 razy.</li>
+        <li><strong>Szeroki usmiech na 5 sekund</strong> &mdash; taki, ktory angazuje oczy, nie tylko usta.</li>
+        <li><strong>2&ndash;3 lamance jezykowe</strong> &mdash; wylosuj ponizej.</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h3 style="text-align:center;margin-bottom:6px">Losuj lamaniec jezykowy</h3>
+      <p style="text-align:center;color:var(--ink-soft);font-size:.92rem;margin-bottom:14px">Cwicz te, ktore Ci NIE wychodza &mdash; nie te, ktore juz umiesz. Mow od wolna do szybko, przesadnie ruszajac ustami.</p>
+      <div class="level-pills" id="ttLevels">
+        <span class="pill active" data-lvl="0">Latwe</span>
+        <span class="pill" data-lvl="1">Srednie</span>
+        <span class="pill" data-lvl="2">Trudne</span>
+      </div>
+      <div class="tt-display" id="ttDisplay">Kliknij przycisk, zeby wylosowac</div>
+      <div style="text-align:center"><button class="btn" id="ttBtn">Losuj lamaniec</button></div>
+    </div>
+  </section>
+
+  <!-- R4 -->
+  <section class="chapter" id="r4">
+    <div class="chapter-head">
+      <div class="chapter-num">4</div>
+      <div><h2>Jak mowic z emocja</h2><div class="sub">Czyli dlaczego &bdquo;nie okazuje emocji&rdquo; to nieprawda</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Wroctmy do Twojego zdania. Kluczowa rzecz, ktora zmienia wszystko:</p>
+      <div class="callout key">
+        <span class="tag">Odczuwanie to nie to samo, co pokazywanie</span>
+        <p>Ty <strong>czujesz</strong> emocje &mdash; problem jest tylko z ich <strong>pokazaniem</strong> na zewnatrz. To ogromna roznica. &bdquo;Plaska&rdquo; twarz pod stresem nie znaczy &bdquo;pusto w srodku&rdquo;. Znaczy, ze stres i skupienie na tym, jak wygladasz, chwilowo TLUMIA ekspresje. A tlumienie da sie odblokowac. To techniczna umiejetnosc, nie cecha charakteru.</p>
+      </div>
+
+      <h4>Sekret, ktory zna kazdy aktor: kamera SPLASZCZA emocje</h4>
+      <p>To, co na probie czujesz jako &bdquo;o Boze, za duzo, robie z siebie wariatke&rdquo; &mdash; na nagraniu wyglada... normalnie. W sam raz. Kamera zabiera okolo polowy Twojej ekspresji. Dlatego Twoje wewnetrzne &bdquo;za duzo&rdquo; to na ekranie zwykle &bdquo;w koncu widac, ze cos czuje&rdquo;.</p>
+
+      <div class="callout tip">
+        <span class="tag">Cwiczenie: celowa przesada</span>
+        <p>Nagraj ten sam tekst dwa razy: raz &bdquo;normalnie&rdquo;, raz <strong>swiadomie za mocno</strong> &mdash; jakbys opowiadala najlepsza plote swojego zycia. Potem obejrzyj. Zobaczysz, ze wersja &bdquo;za mocno&rdquo; wyglada po prostu zywo i naturalnie. To lekarstwo na strach przed przesada.</p>
+      </div>
+
+      <h4>Trzy proste dzwignie na ozywienie glosu</h4>
+      <ul class="clean">
+        <li><strong>Mow do JEDNEJ osoby.</strong> Nie &bdquo;do internetu&rdquo;. Wyobraz sobie najlepsza kolezanke tuz za obiektywem i opowiadaj JEJ. Ton od razu robi sie cieplejszy.</li>
+        <li><strong>Zwolnij przed najwazniejszym slowem, podnies glos przy pytaniu, obniz przy pewnej rekomendacji.</strong> Treść sie nie zmienia &mdash; zmienia sie to, jak brzmi.</li>
+        <li><strong>Przywolaj prawdziwe wspomnienie.</strong> Zanim powiesz &bdquo;te rzesy sa mega&rdquo;, przypomnij sobie realny moment, kiedy faktycznie zrobily robote. Emocja pojawi sie sama.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- R5 -->
+  <section class="chapter" id="r5">
+    <div class="chapter-head">
+      <div class="chapter-num">5</div>
+      <div><h2>Gdy mowisz za szybko</h2><div class="sub">I zaczynasz sie plątac</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Gdy sie denerwujesz, usta ruszaja szybciej niz mysli &mdash; cialo chce &bdquo;miec to z glowy&rdquo; jak najszybciej. Efekt: przyspieszasz, gubisz oddech, plączesz sie. Dobra wiadomosc: to sie ujarzmia.</p>
+
+      <h4>Co realnie pomaga</h4>
+      <ul class="clean">
+        <li><strong>Oddech przed startem.</strong> 60 sekund spokojnego oddechu zanim powiesz pierwsze slowo &mdash; obniza tetno, a z nim tempo mowy.</li>
+        <li><strong>Pauza co 2&ndash;3 zdania.</strong> Cisza nie jest bledem. Cisza brzmi pewnie i daje Ci czas na zlapanie mysli. Zaznacz sobie pauze w skrypcie podwojnym ukosnikiem: &bdquo;i wtedy // stalo sie cos dziwnego&rdquo;.</li>
+        <li><strong>Mow &bdquo;do wolnej osoby&rdquo;.</strong> Wyobraz sobie, ze tlumaczysz cos komus, kto potrzebuje chwili, zeby zrozumiec.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="tag">Dobre tempo</span>
+        <p>Cel to <strong>energetyczne, ale z wyraznymi pauzami</strong>. Nie chodzi o to, zeby mowic wolno &mdash; szybsza, pewna mowa brzmi wiarygodnie. Chodzi o to, zeby to nie byl chaotyczny poscig bez oddechu. Rytm robia pauzy, nie slimacze tempo.</p>
+      </div>
+
+      <div class="callout warn">
+        <span class="tag">Uwaga na roznice</span>
+        <p>Gubienie watku w polowie zdania to inny problem niz samo przyspieszanie &mdash; to przeciazenie pamieci. Lekarstwo: mniej materialu na raz i struktura (o tym w rozdziale 8), a nie &bdquo;zwolnij&rdquo;.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R6 -->
+  <section class="chapter" id="r6">
+    <div class="chapter-head">
+      <div class="chapter-num">6</div>
+      <div><h2>Oswajanie kamery krok po kroku</h2><div class="sub">Drabina, po ktorej wchodzisz w swoim tempie</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Nie musisz od razu nagrywac patrzac w obiektyw i publikowac. Lek spada, gdy oswajasz sie stopniowo. Kazdy szczebel powtarzaj tak dlugo, az przestanie Cie stresowac &mdash; dopiero potem wchodz wyzej. Odhaczaj, co masz juz za soba (zapisuje sie samo).</p>
+
+      <div class="progress-wrap"><div class="progress-bar" id="ladderBar"></div></div>
+      <div class="progress-label" id="ladderLabel">0 z 7 szczebli</div>
+
+      <div class="ladder" id="ladder">
+        <div class="rung" data-i="0"><div class="cbx">✓</div><div class="txt"><strong>1. Mow tekst na glos bez kamery</strong><span>Tylko do sciany albo lustra. Zero nagrywania.</span></div></div>
+        <div class="rung" data-i="1"><div class="cbx">✓</div><div class="txt"><strong>2. Nagraj samo audio</strong><span>Bez obrazu &mdash; tylko Twoj glos.</span></div></div>
+        <div class="rung" data-i="2"><div class="cbx">✓</div><div class="txt"><strong>3. Nagraj wideo, ale nie patrzac w obiektyw</strong><span>Patrz w bok, opowiadaj &bdquo;obok&rdquo; kamery.</span></div></div>
+        <div class="rung" data-i="3"><div class="cbx">✓</div><div class="txt"><strong>4. Nagraj selfie-wideo do jednej kolezanki</strong><span>Prywatnie, wysylasz jednej osobie. Nie publikujesz.</span></div></div>
+        <div class="rung" data-i="4"><div class="cbx">✓</div><div class="txt"><strong>5. Nagraj wideo patrzac w obiektyw</strong><span>Teraz juz prosto w &bdquo;oczy&rdquo; kamery.</span></div></div>
+        <div class="rung" data-i="5"><div class="cbx">✓</div><div class="txt"><strong>6. Obejrzyj swoje nagranie</strong><span>Dla wielu najtrudniejszy krok &mdash; wiecej w rozdziale 9.</span></div></div>
+        <div class="rung" data-i="6"><div class="cbx">✓</div><div class="txt"><strong>7. Pokaz zaufanej osobie i opublikuj</strong><span>Ostatni szczebel. Dasz rade.</span></div></div>
+      </div>
+      <p class="save-hint">Twoj postep zapisuje sie na tym urzadzeniu &mdash; mozesz wrocic pozniej.</p>
+    </div>
+  </section>
+
+  <!-- R7 -->
+  <section class="chapter" id="r7">
+    <div class="chapter-head">
+      <div class="chapter-num">7</div>
+      <div><h2>Co mowic, gdy cos robisz</h2><div class="sub">Zeby cisza nie zjadala nagrania</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Znasz to: otwierasz opakowanie i nagle... &bdquo;no to tutaj mamy opakowanie, no ladne&rdquo; &mdash; i cisza. To nie brak talentu. To osobna umiejetnosc: <strong>komentowanie na zywo tego, co robia Twoje rece</strong>. Da sie jej nauczyc.</p>
+
+      <h4>Sekret komentatorow sportowych</h4>
+      <p>Komentatorzy nie milkna nigdy, bo po prostu opisuja to, co widza, na biezaco: &bdquo;otwieram pudelko, czuje opor folii, o &mdash; jest magnetyczne zamkniecie, ladnie&rdquo;. Ty robisz to samo z produktem. Martwa cisza zamienia sie w tresc, gdy po prostu <strong>mowisz to, co sie dzieje</strong>.</p>
+
+      <div class="divider"></div>
+      <h4>Paliwo na slowa: opis zmyslami</h4>
+      <p>Zamiast &bdquo;ladne&rdquo; &mdash; siegnij po zmysly. Kliknij, zeby wylosowac, na czym sie skupic:</p>
+      <div class="sensory-card" id="sensoryCard">Kliknij, by dostac podpowiedz</div>
+      <div style="text-align:center"><button class="btn" id="sensoryBtn">Daj mi podpowiedz</button></div>
+
+      <div class="divider"></div>
+      <h4>Schemat unboxingu &mdash; co mowic na kazdym etapie</h4>
+      <div class="acc">
+        <button class="acc-btn">1. Oczekiwanie / hook <span class="plus">+</span></button>
+        <div class="acc-body"><p>Od razu pokaz produkt i powiedz, po co widzka ma zostac: &bdquo;to sa rzesy, ktore zmienily moj poranek&rdquo;. Pierwsze 3 sekundy decyduja, czy ktos zostaje.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn">2. Pierwsze wrazenie / opakowanie <span class="plus">+</span></button>
+        <div class="acc-body"><p>Jak wyglada, co Cie zaskoczylo, co Cie rozsmieszylo. &bdquo;Zobaczcie jakie male pudeleczko, a w srodku...&rdquo;</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn">3. Detale zmyslami <span class="plus">+</span></button>
+        <div class="acc-body"><p>Dotyk, waga, tekstura, jak lezy w dloni. Pokaz produkt z bliska. Zaloz na sobie, pokaz efekt.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn">4. Korzysc &mdash; po co to komu <span class="plus">+</span></button>
+        <div class="acc-body"><p>Jaki problem rozwiazuje. &bdquo;Zwykle rzesy zajmowaly mi 20 minut, te przyklejam w 2&rdquo;. Tu widzka mysli: &bdquo;o, to jest dla mnie&rdquo;.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn">5. Reakcja + CTA <span class="plus">+</span></button>
+        <div class="acc-body"><p>Szczera opinia i JEDNO jasne wezwanie: gdzie kupic / co zrobic. CTA przygotuj wczesniej, zeby nie skonczyc niezrecznym &bdquo;no i tyle&rdquo;.</p></div>
+      </div>
+
+      <div class="callout tip">
+        <span class="tag">Cwiczenie bez kamery (na wolny czas)</span>
+        <p>Narratuj na glos swoje zwykle czynnosci &mdash; parzenie kawy, makijaz, sprzatanie &mdash; takim tonem, jakbys ciekawie to komus opowiadala. 5 minut dziennie. To najlepszy trening plynnej narracji, jaki istnieje, a mozesz go robic mimochodem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R8 -->
+  <section class="chapter" id="r8">
+    <div class="chapter-head">
+      <div class="chapter-num">8</div>
+      <div><h2>Skad brac pomysly i historie</h2><div class="sub">Zeby narracja przychodzila &bdquo;z glowy&rdquo;</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Narracja plynie sama, gdy uczysz sie <strong>punktow, nie slow na pamiec</strong>. Zamiast wkuwac zdania, zapamietaj kilka mysli &mdash; a slowa dobiora sie w danej chwili. Do tego przyda sie zapas historii i prosta struktura.</p>
+
+      <h4>Struktura ABT &mdash; najprostszy szkielet skryptu</h4>
+      <p>Trzy klocki: <b>I</b> (fakt) &mdash; <b>ALE</b> (problem) &mdash; <b>DLATEGO</b> (rozwiazanie = produkt). Wpisz swoje i zobacz gotowy skrypt:</p>
+      <div class="field"><label>I &mdash; co lubisz / czego chcesz</label><textarea id="abtA" rows="2">Uwielbiam mocne rzesy i noszę je codziennie.</textarea></div>
+      <div class="field"><label>ALE &mdash; jaki byl problem</label><textarea id="abtB" rows="2">ale klasyczne zajmowaly mi 20 minut i klej lal sie do oka.</textarea></div>
+      <div class="field"><label>DLATEGO &mdash; co to rozwiazalo</label><textarea id="abtC" rows="2">dlatego przerzucilam sie na pre-glued &mdash; przyklejam w 2 minuty i trzymaja caly dzien.</textarea></div>
+      <div style="text-align:center"><button class="btn" id="abtBtn">Zloz moj skrypt</button></div>
+      <div class="abt-out" id="abtOut"></div>
+
+      <div class="divider"></div>
+      <h4>&bdquo;Zadanie na zycie&rdquo; &mdash; Twoj bank historii</h4>
+      <p>Metoda mistrza opowiadania Matthew Dicksa: <strong>codziennie zapisz jeden moment dnia, ktory dalby sie ciekawie opowiedziec</strong>. Kilka slow wystarczy. Po tygodniu masz zapas pomyslow na filmy, a z czasem zaczynasz widziec &bdquo;historie&rdquo; wszedzie. Wpisz dzisiejszy moment:</p>
+      <div class="row">
+        <input type="text" id="hflInput" placeholder="Np. dzis kolezanka zapytala o moje rzesy w autobusie...">
+        <button class="btn small" id="hflBtn">Dodaj</button>
+      </div>
+      <ul class="entries" id="hflList"></ul>
+      <p class="save-hint">Zapisuje sie na tym urzadzeniu.</p>
+
+      <div class="callout tip">
+        <span class="tag">Zamien scrollowanie w nauke</span>
+        <p>I tak ogladasz TikToki &mdash; wiec ogladaj SWIADOMIE. Przy ulubionych filmach zwroc uwage: jak ta osoba mowi w trakcie robienia czegos? jak wypelnia cisze? jaki ma ton? Zapisuj najlepsze haki i frazy do folderu &bdquo;zapisane&rdquo;. To Twoj bank inspiracji &mdash; nie kopiuj, podpatruj wzorce.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R9 -->
+  <section class="chapter" id="r9">
+    <div class="chapter-head">
+      <div class="chapter-num">9</div>
+      <div><h2>Lustro i ogladanie siebie</h2><div class="sub">Bez wpadania w samokrytyke</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">&bdquo;Nienawidze swojego glosu z nagrania&rdquo; &mdash; slyszy to prawie kazdy. Powod jest fizyczny: na co dzien slyszysz siebie przez kosci czaszki (glebiej, pelniej), a nagranie oddaje tylko dzwiek z powietrza (wyzej, cieniej). To nie Twoj glos jest &bdquo;dziwny&rdquo; &mdash; po prostu slyszysz go pierwszy raz z zewnatrz. Oswaja sie to jednym: <strong>sluchaniem siebie czesciej</strong>.</p>
+
+      <h4>Co cwiczyc przed lustrem</h4>
+      <ul class="clean">
+        <li><strong>Cykl emocji</strong> &mdash; przejdz przez radosc, zaskoczenie, ciekawosc, troske. Zauwaz, ktore ledwo widac na twarzy &mdash; nad tymi popracuj.</li>
+        <li><strong>Prawdziwy usmiech</strong> &mdash; taki, ktory dochodzi do oczu. Usmiech &bdquo;tylko ustami&rdquo; widac jako sztuczny.</li>
+        <li><strong>Rozgrzewka miesni twarzy</strong> &mdash; unos brwi, napinaj policzki, rozciagaj twarz.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="tag">Jak ogladac nagranie i nie zdolowac sie</span>
+        <p>Ogladaj jak trener, nie jak sedzia. Szukaj <strong>JEDNEJ rzeczy do poprawy</strong> na nastepny raz &mdash; nie listy wad. Pierwszy tydzien: np. &bdquo;patrzec w obiektyw&rdquo;. Drugi: &bdquo;wiecej gestow&rdquo;. Jedna rzecz naraz. Tak rosnie sie najszybciej, a nie najbolesniej.</p>
+      </div>
+
+      <div class="callout tip">
+        <span class="tag">Trik: ogladaj bez dzwieku</span>
+        <p>Obejrzyj swoje nagranie z wylaczonym dzwiekiem &mdash; wtedy najlepiej wylapiesz mowe ciala: zamrozone czolo, znikajacy usmiech, sztywne rece. Potem obejrzyj tylko sluchajac &mdash; zlapiesz ton. Rozbicie na kawalki jest latwiejsze dla glowy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R10 -->
+  <section class="chapter" id="r10">
+    <div class="chapter-head">
+      <div class="chapter-num">10</div>
+      <div><h2>Nawyk: jak cwiczyc, gdy nie chce sie</h2><div class="sub">Bez &bdquo;rozwoju osobistego&rdquo; i spinki</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Nie musisz &bdquo;pracowac nad soba&rdquo;. Musisz tylko zrobic cos malutkiego, tak malego, ze nie da sie odmowic. Zasada z badan nad nawykami: <strong>nie polegaj na motywacji</strong> (ta znika w gorszy dzien) &mdash; polegaj na tym, ze zadanie jest banalnie male.</p>
+
+      <div class="callout key">
+        <span class="tag">Twoj mikro-nawyk</span>
+        <p>Raz dziennie: wyciagnij telefon i powiedz do kamery <strong>jedno zdanie</strong> o czymkolwiek &mdash; przekaska, pogoda, co robisz. 15&ndash;30 sekund. Nie musisz publikowac. I najwazniejsze: <strong>po kazdym razie ciesz sie</strong> &mdash; male &bdquo;tak!&rdquo;, gest, cokolwiek. To ta radosc utrwala nawyk, nie sama powtorka.</p>
+      </div>
+
+      <h4>Twoja seria</h4>
+      <p>Odhaczaj kazdy dzien, w ktorym nagralas swoje jedno zdanie. Zobacz, jak rosnie seria &mdash; to male gierka z samą soba.</p>
+      <div class="streak-big" id="streakNum">0</div>
+      <div class="streak-lbl" id="streakLbl">dni z rzedu</div>
+      <div style="text-align:center"><button class="btn" id="streakBtn">Zrobione dzisiaj <span class="emoji">🌙</span></button></div>
+      <p class="save-hint" style="text-align:center">Zapisuje sie na tym urzadzeniu. Liczy sie jeden raz dziennie.</p>
+
+      <div class="callout love">
+        <span class="tag">Zapamietaj</span>
+        <p>Nie wznosisz sie do poziomu swoich celow &mdash; spadasz do poziomu swoich nawykow. Male, codzienne &bdquo;jedno zdanie&rdquo; zrobi dla Ciebie wiecej niz jedno wielkie postanowienie raz na miesiac.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R11 -->
+  <section class="chapter" id="r11">
+    <div class="chapter-head">
+      <div class="chapter-num">11</div>
+      <div><h2>Kogo ogladac i czego sluchac</h2><div class="sub">Zeby uczyc sie mimochodem</div></div>
+    </div>
+
+    <div class="card">
+      <h4>Polskie tworczynie do podpatrywania (JAK mowia, nie CO)</h4>
+      <div class="grid2">
+        <div class="mini"><div class="who">TikTok &middot; makijaz</div><h4>@j.tere</h4><p>Mowi w trakcie robienia makijazu, tresci wprost dla nastolatek i poczatkujacych. Najbardziej relatable wzor.</p></div>
+        <div class="mini"><div class="who">TikTok &middot; skincare</div><h4>@a.glaczynska</h4><p>Spokojny, nauczycielski styl. Dobra do podpatrzenia, jak tlumaczyc produkt bez spinki.</p></div>
+        <div class="mini"><div class="who">TikTok &middot; UGC</div><h4>@ugc.natkaliska</h4><p>Pokazuje, jak wyglada praca tworczyni UGC i przyklady reklam. Meta-wzor stylu.</p></div>
+        <div class="mini"><div class="who">Poziom aspiracyjny</div><h4>Red Lipstick Monster</h4><p>Zloty standard pewnego, dopracowanego mowienia w beauty. Cel na pozniej, nie na start.</p></div>
+      </div>
+
+      <h4 style="margin-top:22px">Do sluchania i ogladania o mowieniu / pewnosci</h4>
+      <div class="grid2">
+        <div class="mini"><div class="who">Glos &middot; wystapienia</div><h4>Marta Wesolowska &mdash; &bdquo;Mamy Gadane&rdquo;</h4><p>Logopeda medialny. Najlepsze polskie zrodlo o glosie, plynnym mowieniu i pewnosci przed kamera.</p></div>
+        <div class="mini"><div class="who">Rolki &middot; TikTok</div><h4>Ola Sidorowska</h4><p>Praktyka krotkiego wideo: haki, scenariusze, montaz. Konkret, nie teoria.</p></div>
+        <div class="mini"><div class="who">EN &middot; komunikacja</div><h4>Vinh Giang (@askvinh)</h4><p>Krotkie, swietne filmy o pauzie, tonie i pewnosci glosu. Duzo darmowych wskazowek.</p></div>
+        <div class="mini"><div class="who">EN &middot; pewnosc na kamerze</div><h4>Ali Abdaal</h4><p>O byciu przed kamera i &bdquo;robieniu powtorzen&rdquo;. Spokojny, zyczliwy ton.</p></div>
+      </div>
+
+      <div class="callout tip">
+        <span class="tag">Jak z tego korzystac</span>
+        <p>Nie ogladaj biernie. Wybierz jeden element (np. jak ktos robi hak) i podpatrz go na kilku filmach. Potem sprobuj u siebie. Podpatruj wzorzec &mdash; nie kopiuj tresci.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R12 -->
+  <section class="chapter" id="r12">
+    <div class="chapter-head">
+      <div class="chapter-num">12</div>
+      <div><h2>Dokad to prowadzi</h2><div class="sub">Mapa umiejetnosci twarzy marki &mdash; na spokojnie</div></div>
+    </div>
+
+    <div class="card">
+      <p class="lead-in">Nie musisz umiec wszystkiego naraz. Ale warto wiedziec, z czego sklada sie bycie zawodowa tworczynia &mdash; zebys widziala, dokad idziesz. Buduje sie to warstwami.</p>
+
+      <div class="acc">
+        <button class="acc-btn">Najpierw: wystep (to, co teraz cwiczysz) <span class="plus">+</span></button>
+        <div class="acc-body">
+          <ul class="clean">
+            <li><strong>Bycie przed kamera</strong> &mdash; pewnosc, cieplo, kontakt z obiektywem. Fundament wszystkiego.</li>
+            <li><strong>Glos</strong> &mdash; modulacja, tempo, cieply ton.</li>
+            <li><strong>Storytelling</strong> &mdash; opowiadanie zamiast wyliczania cech.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn">Potem: rzemioslo <span class="plus">+</span></button>
+        <div class="acc-body">
+          <ul class="clean">
+            <li><strong>Haki i skrypty</strong> &mdash; mocne pierwsze 3 sekundy.</li>
+            <li><strong>Nagrywanie telefonem</strong> &mdash; pion, swiatlo od okna, czysty obiektyw, dobry dzwiek.</li>
+            <li><strong>Montaz</strong> &mdash; CapCut, napisy, tempo ciec.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn">Na koniec: strategia i glowa <span class="plus">+</span></button>
+        <div class="acc-body">
+          <ul class="clean">
+            <li><strong>Marka osobista</strong> &mdash; spojnosc i &bdquo;bycie soba&rdquo;.</li>
+            <li><strong>Odpornosc</strong> &mdash; traktowanie slabego filmu jak informacji, nie wyroku.</li>
+            <li><strong>Konsekwencja</strong> &mdash; systemy zamiast czekania na motywacje.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <h4>Trzy ksiazki, gdybys chciala poczytac (po polsku)</h4>
+      <div class="book"><div class="spine"></div><div class="bmeta"><h4>Atomowe nawyki</h4><div class="auth">James Clear</div><p>Jak male, codzienne kroki zmieniaja wszystko. Idealne pod &bdquo;jedno zdanie dziennie&rdquo;.</p></div></div>
+      <div class="book"><div class="spine"></div><div class="bmeta"><h4>Nowa psychologia sukcesu</h4><div class="auth">Carol Dweck</div><p>O tym, ze &bdquo;nie umiem&rdquo; to naprawde &bdquo;nie umiem JESZCZE&rdquo;. Dokladnie o Twoim starcie.</p></div></div>
+      <div class="book"><div class="spine"></div><div class="bmeta"><h4>Pokaz, na czym pracujesz!</h4><div class="auth">Austin Kleon</div><p>Dlaczego warto pokazywac droge, a nie tylko gotowy efekt &mdash; i czemu bycie na poczatku to atut.</p></div></div>
+
+      <div class="callout love">
+        <span class="tag">Najwazniejsze zdanie tego rozdzialu</span>
+        <p>Amatorke od profesjonalistki nie rozni talent. Rozni je to, ze profesjonalistka <strong>pojawia sie codziennie</strong> &mdash; mimo strachu, mimo gorszego dnia. Ty juz to zaczelas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST + ZADANIE -->
+  <section class="chapter" id="koniec">
+    <div class="chapter-head">
+      <div class="chapter-num" style="background:linear-gradient(140deg,var(--gold),var(--rose-deep))">✓</div>
+      <div><h2>Twoja checklista</h2><div class="sub">Odhacz, gdy masz cos za soba</div></div>
+    </div>
+
+    <div class="card">
+      <div class="check-item" data-k="c1"><div class="cb">✓</div><div class="lab">Zrobilam oddech pudelkowy albo podwojny wdech przed nagraniem</div></div>
+      <div class="check-item" data-k="c2"><div class="cb">✓</div><div class="lab">Zrobilam krotka rozgrzewke glosu i 2 lamance</div></div>
+      <div class="check-item" data-k="c3"><div class="cb">✓</div><div class="lab">Nagralam wersje &bdquo;celowo za mocno&rdquo; i porownalam</div></div>
+      <div class="check-item" data-k="c4"><div class="cb">✓</div><div class="lab">Weszlam na kolejny szczebel drabiny oswajania kamery</div></div>
+      <div class="check-item" data-k="c5"><div class="cb">✓</div><div class="lab">Prownarratowalam na glos jedna czynnosc (bez kamery)</div></div>
+      <div class="check-item" data-k="c6"><div class="cb">✓</div><div class="lab">Zapisalam jeden moment do banku historii</div></div>
+      <div class="check-item" data-k="c7"><div class="cb">✓</div><div class="lab">Obejrzalam swoje nagranie szukajac JEDNEJ rzeczy do poprawy</div></div>
+      <div class="check-item" data-k="c8"><div class="cb">✓</div><div class="lab">Zaliczylam dzien serii &mdash; jedno zdanie do kamery</div></div>
+      <p class="save-hint">Twoje odhaczenia zapisuja sie na tym urzadzeniu.</p>
+    </div>
+
+    <div class="task-box">
+      <span class="kicker">Jedno zadanie na ten tydzien</span>
+      <h3>Nagraj 30 sekund o rzesach &mdash; bez czytania z kartki</h3>
+      <p>Nie ucz sie tekstu na pamiec. Zamiast tego zrob tak:</p>
+      <ul class="steps">
+        <li>Zrob oddech (rozdzial 2) i szybka rozgrzewke (rozdzial 3).</li>
+        <li>Zapamietaj tylko <strong>3 punkty</strong>: co lubisz, jaki byl problem, co to rozwiazalo (szkielet ABT z rozdzialu 8).</li>
+        <li>Nagraj mowiac do jednej wyobrazonej kolezanki &mdash; i pozwol sobie na &bdquo;za mocno&rdquo;.</li>
+        <li>Pierwsze ujecie potraktuj jako smieciowe, do wyrzucenia. Nagraj drugie.</li>
+        <li>Obejrzyj i zapisz JEDNA rzecz, ktora nastepnym razem zrobisz lepiej.</li>
+      </ul>
+      <p style="margin-top:14px">Tyle. Nie ma byc idealnie &mdash; ma byc zrobione. To Twoj pierwszy krok od &bdquo;czytania&rdquo; do &bdquo;opowiadania&rdquo;. <span class="emoji">🤍</span></p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="moon-mini"></div>
+  <p>Podrecznik tworczyni &middot; Silkymoon<br>Zrobiony dla Wiktorii. W swoim tempie, po swojemu.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  function store(key, val){ try{ localStorage.setItem(key, val); }catch(e){} }
+  function load(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+
+  /* ---------- ACCORDIONS ---------- */
+  var accBtns = document.querySelectorAll(".acc-btn");
+  for(var i=0;i<accBtns.length;i++){
+    accBtns[i].addEventListener("click", function(){
+      this.parentNode.classList.toggle("open");
+    });
+  }
+
+  /* ---------- BREATHING SIMULATOR ---------- */
+  var bCircle = document.getElementById("breathCircle");
+  var bPhase = document.getElementById("breathPhase");
+  var bCount = document.getElementById("breathCount");
+  var bBtn = document.getElementById("breathBtn");
+  var breathTimer = null;
+  var breathRunning = false;
+  var phases = [
+    {label:"Wdech nosem", dur:4, big:true},
+    {label:"Zatrzymaj", dur:4, big:true},
+    {label:"Wydech ustami", dur:4, big:false},
+    {label:"Zatrzymaj", dur:4, big:false}
+  ];
+  var pIndex = 0, secLeft = 0, rounds = 0, maxRounds = 4;
+
+  function stopBreath(){
+    if(breathTimer){ clearInterval(breathTimer); breathTimer = null; }
+    breathRunning = false;
+    bBtn.textContent = "Zacznij oddychac";
+    bCircle.classList.remove("big");
+    bCircle.textContent = "oddychaj";
+    bPhase.textContent = "Gotowa?";
+    bCount.textContent = "4 rundy wystarcza, zeby cialo zwolnilo";
+  }
+
+  function tickBreath(){
+    if(secLeft <= 0){
+      var ph = phases[pIndex];
+      bPhase.textContent = ph.label;
+      if(ph.big){ bCircle.classList.add("big"); } else { bCircle.classList.remove("big"); }
+      bCircle.textContent = ph.label.split(" ")[0].toLowerCase();
+      secLeft = ph.dur;
+      pIndex++;
+      if(pIndex >= phases.length){
+        pIndex = 0; rounds++;
+        if(rounds >= maxRounds){
+          bPhase.textContent = "Gotowe. Czujesz roznice?";
+          bCount.textContent = "Mozesz teraz spokojnie nagrywac.";
+          stopBreathSoft();
+          return;
+        }
+      }
+    }
+    bCount.textContent = secLeft + " ... (runda " + (rounds+1) + " z " + maxRounds + ")";
+    secLeft--;
+  }
+
+  function stopBreathSoft(){
+    if(breathTimer){ clearInterval(breathTimer); breathTimer = null; }
+    breathRunning = false;
+    bBtn.textContent = "Jeszcze raz";
+    bCircle.classList.remove("big");
+    bCircle.textContent = "spokoj";
+  }
+
+  bBtn.addEventListener("click", function(){
+    if(breathRunning){ stopBreath(); return; }
+    breathRunning = true;
+    pIndex = 0; secLeft = 0; rounds = 0;
+    bBtn.textContent = "Zatrzymaj";
+    tickBreath();
+    breathTimer = setInterval(tickBreath, 1000);
+  });
+
+  /* ---------- TONGUE TWISTERS ---------- */
+  var twisters = [
+    [
+      "Stol z powylamywanymi nogami.",
+      "Krol Karol kupil krolowej Karolinie korale koloru koralowego.",
+      "Czy tata czyta cytaty Tacyta?",
+      "Jola lojalna, Jola nielojalna.",
+      "Czarna krowa w kropki bordo gryzla trawe krecac morda.",
+      "W czasie suszy szosa sucha.",
+      "Kobyla ma maly bok.",
+      "Sledz sledzi sledzia.",
+      "Wlej olej w lej.",
+      "Mama ma omamy."
+    ],
+    [
+      "W Szczebrzeszynie chrzaszcz brzmi w trzcinie i Szczebrzeszyn z tego slynie.",
+      "Nie pieprz, Pietrze, wieprza pieprzem, bo przepieprzysz wieprza pieprzem.",
+      "Podczas dzdzu nie zmiazdz dzdzownicy.",
+      "Pchla pchle pchla, pchla przez pchle plakala.",
+      "Matka tka tak, jak tkaczka tka, a tkaczka tka tak, jak matka tka.",
+      "Cesarz czesal wlosy cesarzowej, cesarzowa czesala wlosy cesarza.",
+      "Jerzy nie wierzy, ze na wiezy jest gniazdo jezy.",
+      "Trzech Czechow szlo ze Szczebrzeszyna do Szczecina.",
+      "Moze morze moze, a moze morze nie moze.",
+      "Gdy sie Czesio czesze, to sie Czesi ciesza."
+    ],
+    [
+      "Grzegorz Brzeczyszczykiewicz. Chrzaszczyzewoszczyce, powiat Lekolody.",
+      "Wyindywidualizowalismy sie z rozentuzjazmowanego tlumu.",
+      "Na wyrewolwerowanym wzgorzu lezy wyrewolwerowany rewolwer.",
+      "Pchnac w te lodz jeza lub osm skrzyn fig.",
+      "Zazolc gesla jazn.",
+      "Z czeskich strzech szlo Czechow trzech.",
+      "W trzesawisku trzeszcza trzciny, trzmiel trze w Trzciance trzy trzmieliny.",
+      "Chrzaszcz brzmi w trzcinie w Szczebrzeszynie, w szczekach chrzaszcza trzeszczy miazsz.",
+      "Konstantynopolitanczykiewiczowna.",
+      "I wespol w zespol, by zadz moc moc wzmoc."
+    ]
+  ];
+  var ttLevel = 0;
+  var ttDisplay = document.getElementById("ttDisplay");
+  var ttBtn = document.getElementById("ttBtn");
+  var pills = document.querySelectorAll("#ttLevels .pill");
+  for(var p=0;p<pills.length;p++){
+    pills[p].addEventListener("click", function(){
+      for(var q=0;q<pills.length;q++){ pills[q].classList.remove("active"); }
+      this.classList.add("active");
+      ttLevel = parseInt(this.getAttribute("data-lvl"), 10);
+    });
+  }
+  ttBtn.addEventListener("click", function(){
+    var arr = twisters[ttLevel];
+    var pick = arr[Math.floor(Math.random()*arr.length)];
+    ttDisplay.textContent = pick;
+  });
+
+  /* ---------- EXPOSURE LADDER ---------- */
+  var rungs = document.querySelectorAll("#ladder .rung");
+  var ladderBar = document.getElementById("ladderBar");
+  var ladderLabel = document.getElementById("ladderLabel");
+  var LKEY = "sm_ladder_v1";
+
+  function ladderState(){
+    var raw = load(LKEY);
+    if(!raw){ return {}; }
+    try{ return JSON.parse(raw); }catch(e){ return {}; }
+  }
+  function renderLadder(){
+    var st = ladderState();
+    var done = 0;
+    for(var r=0;r<rungs.length;r++){
+      var idx = rungs[r].getAttribute("data-i");
+      if(st[idx]){ rungs[r].classList.add("done"); done++; }
+      else { rungs[r].classList.remove("done"); }
+    }
+    var pct = Math.round((done/rungs.length)*100);
+    ladderBar.style.width = pct + "%";
+    ladderLabel.textContent = done + " z " + rungs.length + " szczebli";
+  }
+  for(var rr=0;rr<rungs.length;rr++){
+    rungs[rr].addEventListener("click", function(){
+      var st = ladderState();
+      var idx = this.getAttribute("data-i");
+      st[idx] = st[idx] ? false : true;
+      store(LKEY, JSON.stringify(st));
+      renderLadder();
+    });
+  }
+  renderLadder();
+
+  /* ---------- SENSORY GENERATOR ---------- */
+  var sensory = [
+    "Opisz, jak to PACHNIE",
+    "Jaka jest TEKSTURA? (aksamitne? gladkie? lekkie?)",
+    "Ile to WAZY w dloni? Zaskakujaco lekkie czy ciezkie?",
+    "Jaki DZWIEK slychac? (szelest folii, klik zamkniecia)",
+    "Jak to WYGLADA z bliska? Kolor, polysk, detale?",
+    "Jak sie CZUJE na skorze / na powiece?",
+    "Co Cie ZASKOCZYLO, gdy to otworzylas?",
+    "Z czym Ci sie to KOJARZY? Do czego przypomina?",
+    "Powiedz swoja pierwsza REAKCJE na glos: 'o, nie spodziewalam sie...'",
+    "Zadaj widzce PYTANIE: 'ktory kolor wybralybyscie?'"
+  ];
+  var sensoryCard = document.getElementById("sensoryCard");
+  document.getElementById("sensoryBtn").addEventListener("click", function(){
+    sensoryCard.textContent = sensory[Math.floor(Math.random()*sensory.length)];
+  });
+
+  /* ---------- ABT BUILDER ---------- */
+  document.getElementById("abtBtn").addEventListener("click", function(){
+    var a = document.getElementById("abtA").value.trim();
+    var b = document.getElementById("abtB").value.trim();
+    var c = document.getElementById("abtC").value.trim();
+    var out = document.getElementById("abtOut");
+    if(!a && !b && !c){ out.classList.add("show"); out.innerHTML = "Wpisz cos w polach powyzej, a zloze z tego skrypt."; return; }
+    out.innerHTML = "<b>I:</b> " + a + " <b>ALE:</b> " + b + " <b>DLATEGO:</b> " + c + "<br><br><em>Teraz powiedz to na glos &mdash; zwolnij przed 'dlatego' i podnies energie na koncu.</em>";
+    out.classList.add("show");
+  });
+
+  /* ---------- HOMEWORK FOR LIFE JOURNAL ---------- */
+  var HKEY = "sm_hfl_v1";
+  var hflInput = document.getElementById("hflInput");
+  var hflList = document.getElementById("hflList");
+
+  function hflState(){
+    var raw = load(HKEY);
+    if(!raw){ return []; }
+    try{ return JSON.parse(raw); }catch(e){ return []; }
+  }
+  function renderHfl(){
+    var arr = hflState();
+    hflList.innerHTML = "";
+    for(var h=0;h<arr.length;h++){
+      var li = document.createElement("li");
+      var sp = document.createElement("span");
+      sp.textContent = arr[h].text;
+      var dt = document.createElement("span");
+      dt.className = "date";
+      dt.textContent = arr[h].date;
+      var del = document.createElement("button");
+      del.className = "del";
+      del.textContent = "\u00d7";
+      del.setAttribute("data-h", h);
+      del.addEventListener("click", function(){
+        var arr2 = hflState();
+        arr2.splice(parseInt(this.getAttribute("data-h"),10), 1);
+        store(HKEY, JSON.stringify(arr2));
+        renderHfl();
+      });
+      var left = document.createElement("div");
+      left.appendChild(dt);
+      left.appendChild(document.createElement("br"));
+      left.appendChild(sp);
+      li.appendChild(left);
+      li.appendChild(del);
+      hflList.appendChild(li);
+    }
+  }
+  function addHfl(){
+    var val = hflInput.value.trim();
+    if(!val){ return; }
+    var arr = hflState();
+    var d = new Date();
+    var ds = d.getDate() + "." + (d.getMonth()+1);
+    arr.unshift({text:val, date:ds});
+    store(HKEY, JSON.stringify(arr));
+    hflInput.value = "";
+    renderHfl();
+  }
+  document.getElementById("hflBtn").addEventListener("click", addHfl);
+  hflInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ addHfl(); } });
+  renderHfl();
+
+  /* ---------- STREAK ---------- */
+  var SKEY = "sm_streak_v1";
+  var streakNum = document.getElementById("streakNum");
+  var streakLbl = document.getElementById("streakLbl");
+  var streakBtn = document.getElementById("streakBtn");
+
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+  function streakState(){
+    var raw = load(SKEY);
+    if(!raw){ return {count:0, last:""}; }
+    try{ return JSON.parse(raw); }catch(e){ return {count:0, last:""}; }
+  }
+  function renderStreak(){
+    var st = streakState();
+    streakNum.textContent = st.count;
+    if(st.last === todayStr()){
+      streakBtn.textContent = "Zaliczone dzisiaj \u2713";
+    }
+  }
+  function daysBetween(a, b){
+    var pa = a.split("-"), pb = b.split("-");
+    var da = new Date(pa[0], pa[1]-1, pa[2]);
+    var db = new Date(pb[0], pb[1]-1, pb[2]);
+    return Math.round((db - da) / 86400000);
+  }
+  streakBtn.addEventListener("click", function(){
+    var st = streakState();
+    var t = todayStr();
+    if(st.last === t){ return; }
+    if(st.last === ""){ st.count = 1; }
+    else {
+      var diff = daysBetween(st.last, t);
+      if(diff === 1){ st.count = st.count + 1; }
+      else { st.count = 1; }
+    }
+    st.last = t;
+    store(SKEY, JSON.stringify(st));
+    renderStreak();
+  });
+  renderStreak();
+
+  /* ---------- FINAL CHECKLIST ---------- */
+  var CKEY = "sm_check_v1";
+  var checkItems = document.querySelectorAll(".check-item");
+  function checkState(){
+    var raw = load(CKEY);
+    if(!raw){ return {}; }
+    try{ return JSON.parse(raw); }catch(e){ return {}; }
+  }
+  function renderChecks(){
+    var st = checkState();
+    for(var c=0;c<checkItems.length;c++){
+      var k = checkItems[c].getAttribute("data-k");
+      if(st[k]){ checkItems[c].classList.add("on"); }
+      else { checkItems[c].classList.remove("on"); }
+    }
+  }
+  for(var ci=0;ci<checkItems.length;ci++){
+    checkItems[ci].addEventListener("click", function(){
+      var st = checkState();
+      var k = this.getAttribute("data-k");
+      st[k] = st[k] ? false : true;
+      store(CKEY, JSON.stringify(st));
+      renderChecks();
+    });
+  }
+  renderChecks();
+
+})();
+</script>
+</body>
+</html>

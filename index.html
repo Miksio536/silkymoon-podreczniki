@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Podręczniki twórczyni · Silkymoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F2;--cream-2:#F5EDE3;--mauve:#9E7386;--mauve-dark:#7A5566;
+    --rose:#E4A9BA;--rose-soft:#F0D2DB;--rose-deep:#C97B95;--gold:#C9A96A;--gold-soft:#E4CE9E;
+    --ink:#3A2E33;--ink-soft:#6B5A61;--white:#FFFFFF;
+    --shadow:0 10px 40px rgba(122,85,102,0.10);--shadow-sm:0 4px 18px rgba(122,85,102,0.08);
+    --radius:22px;--radius-sm:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.25;font-weight:700;color:var(--ink)}
+  p{margin-bottom:1rem}
+  a{color:var(--mauve);font-weight:600;text-decoration:none}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+  .hero{position:relative;overflow:hidden;padding:104px 0 84px;text-align:center;border-bottom:1px solid rgba(158,115,134,0.12);
+    background:radial-gradient(1100px 520px at 78% -8%, rgba(228,169,186,0.55), transparent 60%),
+      radial-gradient(900px 480px at 10% 8%, rgba(201,169,106,0.28), transparent 55%),
+      linear-gradient(160deg,#fdf9f4 0%, #f3e6dd 100%);}
+  .moon{position:absolute;top:52px;right:12%;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle at 34% 32%, #fff 0%, var(--gold-soft) 45%, var(--gold) 100%);
+    box-shadow:0 0 60px rgba(201,169,106,0.55), inset -14px -12px 34px rgba(122,85,102,0.18);opacity:.92}
+  .moon::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:30px 18px 0 -6px rgba(255,255,255,0.30), 6px 40px 0 -10px rgba(255,255,255,0.22)}
+  .hero .kicker{display:inline-block;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--mauve-dark);
+    background:rgba(255,255,255,0.6);padding:8px 18px;border-radius:100px;margin-bottom:24px;border:1px solid rgba(158,115,134,0.18)}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.5rem);margin-bottom:16px;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--rose-deep)}
+  .hero .lead{max-width:620px;margin:0 auto;font-size:1.12rem;color:var(--ink-soft)}
+  .hero .signature{margin-top:24px;font-style:italic;color:var(--mauve-dark);font-family:'Playfair Display',serif}
+
+  .books{padding:64px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:760px){.books{grid-template-columns:1fr}}
+  .book-card{background:var(--white);border:1px solid rgba(158,115,134,0.14);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:32px 30px;display:flex;flex-direction:column;transition:.22s;position:relative;overflow:hidden}
+  .book-card:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(122,85,102,0.16)}
+  .book-card .num{font-family:'Playfair Display',serif;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);font-weight:700;margin-bottom:10px}
+  .book-card h2{font-size:1.5rem;margin-bottom:10px}
+  .book-card p{font-size:.98rem;color:var(--ink-soft);flex:1}
+  .book-card .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+  .book-card .tag{font-size:.76rem;font-weight:600;color:var(--mauve-dark);background:var(--cream-2);padding:5px 12px;border-radius:100px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;
+    padding:13px 26px;border-radius:100px;transition:.2s;background:linear-gradient(135deg,var(--rose-deep),var(--mauve));color:#fff;box-shadow:0 6px 18px rgba(158,115,134,0.28);text-decoration:none}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(158,115,134,0.34)}
+
+  .note{background:var(--white);border:1px solid rgba(158,115,134,0.14);border-left:5px solid var(--gold);border-radius:var(--radius-sm);
+    padding:20px 24px;margin:30px 0 10px;box-shadow:var(--shadow-sm)}
+  .note .tag{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#a3822f;display:block;margin-bottom:6px}
+  .note p:last-child{margin-bottom:0}
+
+  footer{text-align:center;padding:56px 22px 64px;color:var(--ink-soft);font-size:.9rem}
+  footer .moon-mini{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 32%, #fff, var(--gold));margin:0 auto 14px;box-shadow:0 0 22px rgba(201,169,106,0.5)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="moon"></div>
+  <div class="wrap">
+    <span class="kicker">Podręczniki twórczyni · Silkymoon</span>
+    <h1>Nauka robienia <em>naszych filmów</em></h1>
+    <p class="lead">Dwa podręczniki w jednym miejscu. Otwórz je kiedy chcesz, na telefonie albo na kompie &mdash; ćwiczenia i checklisty zapisują się same na Twoim urządzeniu.</p>
+    <p class="signature">Dla Ciebie, Wiktorio &mdash; w domu, sama, po swojemu.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="books">
+    <div class="book-card">
+      <div class="num">Część 1</div>
+      <h2>Jak mówić do kamery naturalnie</h2>
+      <p>Wszystko, żeby przestać czytać z kartki, a zacząć po prostu opowiadać &mdash; spokojnie, po swojemu, bez spinki. Krok po kroku, w Twoim tempie.</p>
+      <div class="tags"><span class="tag">Oddech</span><span class="tag">Tempo</span><span class="tag">Trening</span></div>
+      <a class="btn" href="czesc-1.html">Otwórz część 1 →</a>
+    </div>
+    <div class="book-card">
+      <div class="num">Część 2</div>
+      <h2>Formaty, klipy i trening w domu</h2>
+      <p>Dwa formaty (voiceover vs kamera), po co nam tyle nagrań, i jak w ogóle nagrać klip &mdash; nawet jeśli nigdy tego nie robiłaś.</p>
+      <div class="tags"><span class="tag">Voiceover</span><span class="tag">Bank klipów</span><span class="tag">Scenariusz</span></div>
+      <a class="btn" href="czesc-2.html">Otwórz część 2 →</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">Jak tego używać</span>
+    <p>Wejdź na tę stronę z linku, który dostałaś. Zakładka, checklisty i postępy w każdym podręczniku zapisują się <strong>na tym urządzeniu</strong> &mdash; więc jak wrócisz na tym samym telefonie, wszystko tam będzie.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="moon-mini"></div>
+  <p>Podręczniki twórczyni · Silkymoon<br>Zrobione dla Wiktorii.</p>
+</footer>
+
+</body>
+</html>
